@@ -1,0 +1,3085 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<!-- WeChatExport offline reader
+MIT License
+
+Copyright (c) 2026 WeChatExport contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+-->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src file: 'sha256-zi1OMV/fQ9gjT+SzKTTfNlfRF5XPSqriDRM17KOaSic='; style-src 'unsafe-inline'; img-src file:; media-src file:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; worker-src 'none'">
+<meta http-equiv="x-dns-prefetch-control" content="off">
+<meta name="format-detection" content="telephone=no,email=no,address=no,date=no,url=no">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<meta name="generator" content="WeChatExport">
+<title>微信聊天导出 · 离线阅读</title>
+<style>
+:root{--ink:#16181b;--muted:#64696e;--accent:#07864d;--paper:#f4f4f4;--line:#dedede;--side:#f9f9f9;--green:#95ec69;--head:66px;color-scheme:light}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;overflow:hidden}
+body{font:14px/1.45 -apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased}
+button,input,a{color:inherit;font:inherit;-webkit-tap-highlight-color:transparent}
+button,a{cursor:pointer;-webkit-user-select:none;user-select:none}
+button{border:0;background:none;padding:0}
+a{text-decoration:none}
+input{outline:none;background:none;border:none;min-width:0}
+button:disabled{cursor:default;opacity:.48}
+button:focus-visible,a:focus-visible{outline:2px solid #069b56;outline-offset:-2px}
+[hidden]{display:none!important}
+svg{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.7;vertical-align:middle}
+button svg,a svg{pointer-events:none}
+.app{height:100%;height:100dvh;display:grid;grid-template-columns:66px clamp(275px,24vw,350px) minmax(0,1fr)}
+.rail{background:linear-gradient(170deg,#303237,#242529);display:flex;flex-direction:column;align-items:center;gap:10px;padding:18px 0 20px;color:#bdc0c5}
+.badge{display:grid;place-items:center;width:39px;height:39px;margin:0 auto 18px;background:linear-gradient(150deg,#d1e3de,#94b0aa);border-radius:7px;position:relative;overflow:hidden}
+.badge svg{width:100%;height:100%;stroke:none}
+.rail button,.icon{display:grid;place-items:center;border-radius:7px;width:36px;height:36px;flex:none}
+.rail button{width:52px;height:58px;font-size:12px;gap:3px;align-content:center}
+.rail button:hover{background:#ffffff0d;color:#fff}
+.rail button.on{color:#10d16b}
+.rail #browseBtn.on svg{fill:currentColor}
+.rail button svg{width:25px;height:25px;stroke-width:1.6}
+.rail #about{margin-top:auto}
+.rail #about svg{width:22px;height:22px}
+.icon:hover{background:#0000000d}
+.pane,main{min-width:0;min-height:0;display:flex;flex-direction:column}
+.pane{background:#ededed;border-right:1px solid #dbdbdb}
+#browse,#finder{min-height:0;display:flex;flex-direction:column;flex:1}
+.filters{height:var(--head);flex:none;display:flex;align-items:center;padding:0 14px;gap:8px;background:var(--side);border-bottom:1px solid #e8e8e8}
+.input{display:flex;align-items:center;background:#e9e9e9;border:1px solid transparent;padding:0 7px 0 9px;border-radius:7px;min-width:0;flex:auto;gap:6px;height:33px;color:#888}
+.input:focus-within{background:#fff;border-color:var(--accent)}
+.input input{flex:1;font-size:13px;color:#202225;padding:0;line-height:30px}
+.input input::placeholder{color:#666;opacity:1}
+.input label{cursor:text}
+.input svg{width:16px;height:16px;stroke-width:2}
+.input button{display:grid;place-items:center;width:23px;height:26px}
+.input button svg{width:15px;height:15px;color:#999}
+.input kbd{font:12px -apple-system,BlinkMacSystemFont,sans-serif;white-space:nowrap;color:var(--muted)}
+.input:focus-within kbd{display:none}
+#coverage,#searchMessages{display:flex;align-items:center;gap:7px;text-align:left;padding:9px 14px;font-size:13px;min-width:0;flex:none}
+#coverage{color:#86500b;background:#fff4de;border-bottom:1px solid #d2a63b38}
+#coverage svg,#searchMessages svg{width:16px;height:16px}
+#coverage span,#searchMessages span{flex:1}
+#coverage:hover{background:#ffefcd}
+#coverage.infoOnly{background:#e9efed;color:#47675a;border-color:#dae2df}
+#coverage.infoOnly:hover{background:#e0eae5}
+#searchMessages{color:#156e48;background:#fff}
+#searchMessages:hover{background:#edf8f0}
+#mobileSearch,#mobileInfo{width:auto;gap:3px;white-space:nowrap;color:#176947;font-size:13px}
+.scope{display:flex;gap:3px;flex:1;background:#eaeaec;padding:3px;border-radius:8px}
+.scope button{flex:1;height:28px;font-size:13px;border-radius:6px;color:#676767;min-width:0}
+.scope button[aria-pressed=true]{color:#222;background:#fff;box-shadow:0 1px 3px #0002}
+.status{display:flex;align-items:center;gap:8px;color:var(--muted);padding:8px 15px;border-top:1px solid #e8e8e8;font-size:12px}
+.status span{flex:1;overflow-wrap:anywhere}
+.scroll{overflow-y:auto;overflow-x:hidden;min-height:0;flex:1;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#0002 transparent}
+.scroll::-webkit-scrollbar{width:7px}
+.scroll::-webkit-scrollbar-thumb{border-radius:10px;background:#0002}
+.scroll::-webkit-scrollbar-track{background:transparent}
+.conv,.hit{width:100%;text-align:left;display:flex;align-items:center;gap:12px;padding:14px 16px;position:relative;min-width:0}
+.conv{height:74px}
+.conv:hover,.hit:hover{background:#0000000b}
+.conv[aria-current=true]{background:#d3d3d3}
+.hit{border-bottom:1px solid #0000000d;align-items:flex-start}
+.hit[aria-current=true]{background:#e0eee5}
+.summary{min-width:0;display:block;flex:1}
+.line{display:flex;align-items:center;gap:7px}
+.one{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.line strong{font-size:15px;flex:1;font-weight:500}
+.line time{font-size:11px;flex:none;color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums}
+.preview{color:var(--muted);margin-top:5px;font-size:13px;min-height:18px}
+.conv[aria-current=true] .preview,.conv[aria-current=true] time{color:#52575c}
+.conv.named{height:90px}
+.identity{font-size:12px;color:#456450;margin-top:3px}
+.named .preview{margin-top:2px}
+.snippet{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;overflow-wrap:anywhere;white-space:pre-line;font-size:13px;color:#686868;line-height:1.55;margin-top:5px}
+.avatar{--tint:#a5b9dd;--fg:#2b3c5a;display:grid;place-items:center;position:relative;isolation:isolate;overflow:hidden;flex:none;width:40px;height:40px;border-radius:6px;background:var(--tint);color:var(--fg);font-weight:500;line-height:1;font-size:18px;user-select:none}
+.avatar:not(.mosaic):before{content:"";z-index:-1;position:absolute;inset:0;background:linear-gradient(144deg,#fff5,transparent 65%)}
+.avatar img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:inherit;opacity:0;background:var(--tint)}
+.avatar img.ready{opacity:1}
+.conv .avatar{width:46px;height:46px;border-radius:7px;font-size:20px}
+.hit .avatar{width:34px;height:34px;font-size:16px}
+.mosaic{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:2px;padding:3px;background:#d8dadd}
+.mosaic i{position:relative;overflow:hidden;width:100%;height:100%;background:var(--tint);color:var(--fg);border-radius:3px}
+.mosaic i:before,.mosaic i:after{content:"";position:absolute;left:50%;transform:translateX(-50%);border-radius:50%;background:currentColor;opacity:.72}
+.mosaic i:before{top:16%;width:39%;height:39%}
+.mosaic i:after{top:59%;width:78%;height:72%}
+main{background:var(--paper);position:relative}
+.head{display:flex;align-items:center;gap:8px;flex:none;height:var(--head);padding:0 20px 0 26px;border-bottom:1px solid var(--line);background:#f6f6f6}
+.heading{min-width:0;display:flex;align-items:baseline;gap:10px;flex:1}
+.heading>div{min-width:0}
+h1{font-size:18px;margin:0;font-weight:500}
+.count{flex:none;font-size:12px;color:var(--muted);white-space:nowrap}
+.head .icon{color:#414446}
+.head .icon svg{width:21px;height:21px}
+#messages{flex:1;padding:5px clamp(16px,2.35vw,44px) 26px;overflow-anchor:none;scroll-behavior:auto;position:relative}
+#records{display:flow-root}
+.readMore{display:block;margin:10px auto;padding:5px 14px;border-radius:7px;font-size:13px;color:#606f83}
+#later{margin-bottom:44px}
+.readMore:hover{background:#0000000d}
+.day{font-size:12px;color:var(--muted);text-align:center;margin:22px auto 17px;white-space:nowrap}
+.record:first-child .day{margin-top:14px}
+.record{margin-bottom:19px}
+.message{display:flex;gap:12px;align-items:flex-start}
+.message.mine{flex-direction:row-reverse}
+.detail{display:flex;flex-direction:column;align-items:flex-start;min-width:0;max-width:min(72%,740px)}
+.mine .detail{align-items:flex-end}
+.speaker{font-size:12px;color:var(--muted);line-height:17px;margin:-2px 0 5px 2px;max-width:100%;overflow-wrap:anywhere}
+.bubble{--bubble:#fff;background:var(--bubble);position:relative;max-width:100%;border-radius:6px;min-height:40px;box-shadow:0 0 0 .5px #00000006}
+.bubble:after{content:"";width:10px;height:10px;position:absolute;background:var(--bubble);top:14px;transform:rotate(45deg);left:-4px;border-radius:1px;z-index:0}
+.mine .bubble{--bubble:var(--green)}
+.mine .bubble:after{left:auto;right:-4px}
+.words{padding:9px 13px;font-size:15px;line-height:1.52;letter-spacing:.12px;overflow-wrap:anywhere;white-space:pre-wrap}
+.reference{margin:5px 0 0;max-width:100%;padding:6px 10px;background:#e8e8e8;color:#656668;border-radius:5px;font-size:13px;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere}
+.face{display:inline-block;position:relative;white-space:nowrap;vertical-align:-.26em;cursor:text;line-height:1.35;width:1.37em;overflow:hidden;color:transparent;letter-spacing:0;user-select:all;-webkit-user-select:all}
+.face:before{position:absolute;inset:0;display:grid;place-items:center;color:var(--ink);content:attr(data-glyph);font:1.22em/1 "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif}
+.face::selection{color:transparent;background:#2f80ed47}
+.system{color:var(--muted);font-size:13px;text-align:center;margin:17px auto;max-width:86%;overflow-wrap:anywhere;white-space:pre-wrap}
+mark{background:#ffe580;color:#1b291f;border-radius:2px}
+.hit mark{color:#05814a;background:#daf2e2}
+.focused{outline:2px solid #0cb66599;outline-offset:4px;border-radius:5px}
+.media,.movie{position:relative;overflow:hidden;display:block;max-width:100%;border-radius:7px;background:#e6e6e6}
+.media{cursor:zoom-in}
+.media img,.movie{display:block;object-fit:cover;width:220px;max-width:100%;height:172px}
+.media.sticker{background:transparent;border-radius:4px}
+.media.sticker img{width:clamp(104px,18vw,144px);height:auto;aspect-ratio:1;object-fit:contain}
+.movie{background:#151515;width:312px;height:auto;aspect-ratio:16/9;object-fit:contain}
+.tag{position:absolute;bottom:6px;right:6px;font-size:11px;background:#0009;color:white;border-radius:4px;padding:2px 6px}
+.extra{margin-top:6px;font-size:12px;color:var(--muted);overflow-wrap:anywhere;max-width:100%}
+.extra a,.action,.mediaLink{color:#45705c}
+.extra a:hover,.action:hover,.mediaLink:hover{text-decoration:underline}
+.action{font-size:13px;white-space:nowrap}
+.card,.mine .card{--bubble:#fff;padding:14px;display:flex;align-items:center;width:278px;max-width:100%;gap:11px}
+a.card:hover{--bubble:#fafafa}
+.card .doc{position:relative;color:#fff;background:#689ad7;width:38px;height:45px;border-radius:4px;display:grid;place-items:center;flex:none;overflow:hidden;font-size:11px;font-weight:600}
+.doc:before{content:"";position:absolute;right:0;top:0;border-left:10px solid #ffffff6e;border-top:10px solid #fff}
+.card .filename{overflow-wrap:anywhere;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+.card small{display:block;color:var(--muted);font-size:12px;line-height:1.45;margin-top:4px;overflow-wrap:anywhere}
+.card>svg{color:#82888c;flex:none}
+.unavailable{font-size:13px;color:var(--muted);display:flex;gap:7px;align-items:center;padding:11px 14px;overflow-wrap:anywhere;--bubble:#fff!important}
+.issue{font-size:13px;line-height:1.6;color:#86500b;text-align:left;background:#fff4de;border-radius:7px;padding:8px 12px}
+.detail>.issue:not(:first-child){margin-top:5px}
+.readMore.problem{color:#91422c}
+.voiceLine{display:flex;gap:8px;align-items:center;max-width:100%}
+.mine .voiceLine{flex-direction:row-reverse}
+.voice{display:flex;align-items:center;gap:9px;height:40px;padding:0 12px;min-width:70px;flex-shrink:1}
+.voice svg{width:18px;height:18px;fill:currentColor;stroke-width:.6}
+.voice:hover{filter:brightness(.97)}
+.voice .sound{display:flex;align-items:center;justify-content:space-around;flex:auto;gap:2px}
+.sound i{height:7px;flex:auto;max-width:3px;background:currentColor;opacity:.46;border-radius:4px}
+.sound i.played{opacity:1}
+.seconds{font-size:13px;color:#7d8184;white-space:nowrap;flex:none}
+#latest{position:absolute;bottom:21px;right:22px;color:#008d4a;background:white;box-shadow:0 1px 7px #0002;padding:9px 14px;border-radius:22px;font-size:13px;display:flex;align-items:center;gap:6px}
+#latest svg{width:16px;height:16px}
+#latest:hover{background:#fafafa}
+.blank{display:flex;align-items:center;justify-content:center;flex-direction:column;height:100%;min-height:160px;gap:10px;color:var(--muted);text-align:center;padding:20px;overflow-wrap:anywhere}
+.blank svg{width:47px;height:47px;opacity:.55;stroke-width:1.25}
+.blank strong{font-size:15px;font-weight:500;color:#484e53}
+.blank p{max-width:370px;margin:0;font-size:13px;line-height:1.7}
+.emptyMain{position:absolute;inset:var(--head) 0 0;height:auto;pointer-events:none}
+.emptyMain button{pointer-events:auto}
+#pages{flex:none;display:flex;align-items:center;justify-content:space-between;padding:12px 16px;border-top:1px solid #e3e3e3;font-size:12px}
+#progress{height:2px;background:#e2e9e6;flex:none}
+#progress div{height:100%;background:var(--accent)}
+dialog{border:0;border-radius:15px;padding:0;background:#fff;box-shadow:0 10px 45px #0002;color:inherit}
+dialog::backdrop{background:#171b223f}
+#info{width:min(380px,92vw);padding:26px 26px 22px}
+#info h2{margin:0 40px 15px 0;font-size:18px;font-weight:600;overflow-wrap:anywhere}
+#info dl{font-size:14px;margin:0}
+#info dl div{display:flex;gap:12px;padding:10px 0;border-bottom:1px solid #eee}
+#info dt{min-width:62px;color:var(--muted)}
+#info dd{flex:1;text-align:right;margin:0;overflow-wrap:anywhere}
+#info .viewMessages{color:#096939;font-weight:500;text-decoration:underline;text-underline-offset:3px;padding:4px 2px;margin:-4px 0}
+#info p{margin:16px 0 0;color:var(--muted);line-height:1.65;font-size:13px;white-space:pre-line}
+#info .icon{position:absolute;right:13px;top:13px}
+#light{width:100vw;height:100%;max-width:none;max-height:none;background:#141414;color:#fafafa;border-radius:0;overflow:hidden}
+#light::backdrop{background:#000b}
+.lamp{display:flex;align-items:center;justify-content:center;height:100%;width:100%;overflow:auto;padding:54px 16px 64px}
+.lamp img{display:block;max-width:100%;max-height:100%;object-fit:contain;cursor:zoom-in;border-radius:2px;margin:auto}
+.lamp.zoom{display:block}
+.lamp.zoom img{max-height:none;max-width:none;cursor:zoom-out}
+#light .icon{position:fixed;right:18px;top:15px;background:#ffffff1f;border-radius:50%;z-index:1}
+#light .icon:hover,#tools a:hover,#tools button:hover{background:#ffffff38}
+#tools{display:flex;align-items:center;justify-content:center;position:fixed;bottom:15px;left:50%;transform:translateX(-50%);border-radius:9px;padding:5px 8px;background:#292929ed;gap:6px;white-space:nowrap;width:max-content;max-width:calc(100vw - 16px);flex-wrap:wrap}
+#tools a,#tools button{padding:6px 10px;border-radius:6px;font-size:13px}
+#tools span{padding:4px 9px;color:#d6d6d6;font-size:13px}
+.mobile{display:none!important}
+@media(min-width:1650px){.detail{max-width:min(67%,840px)}}
+@media(max-width:910px){.app{grid-template-columns:56px 264px minmax(0,1fr)}.head{padding:0 12px 0 19px}.avatar{width:36px;height:36px}.detail{max-width:78%}.count{display:none}.conv,.hit{padding-left:13px;padding-right:13px}.conv .avatar{height:42px;width:42px}.head{gap:3px}.message{gap:10px}.input kbd{display:none}}
+@media(max-width:730px){
+:root{--head:57px}
+.app{display:block}
+.pane,main{height:100%}
+.rail,.app.showChat .pane,.app:not(.showChat) main{display:none}
+.mobile:not([hidden]){display:grid!important}
+#mobileSearch:not([hidden]){display:flex!important}
+.pane{border-right:0}
+.head{padding:0 8px}
+.heading{margin-left:4px}
+h1{font-size:16px}
+.filters{padding:0 10px 0 13px}
+.input input{font-size:16px}
+.input input::placeholder{font-size:14px}
+.bubble.words{font-size:16px}
+#messages{padding-left:12px;padding-right:12px}
+.detail{max-width:calc(100% - 78px)}
+#latest{bottom:20px}
+}
+@media(prefers-reduced-motion:no-preference){.hit,.icon,.conv,.rail button{transition:background .12s ease}dialog[open]{animation:appear .15s ease}@keyframes appear{from{opacity:0}to{opacity:1}}}
+.head #jump,.head #here,.head #details{width:auto;display:flex;align-items:center;justify-content:center;gap:6px;padding:0 9px;font-size:13px;white-space:nowrap}
+.head #jump svg,.head #details svg{width:19px;height:19px}
+#timeline{width:min(366px,calc(100vw - 24px));max-height:calc(100dvh - 26px);max-width:none;overflow:auto;padding:20px 22px 19px;background:#fff;box-shadow:0 16px 60px #182e2630}
+#timeline::backdrop{background:#161d234d}
+.calTitle,.calNav,.calFoot,.calClock{display:flex;align-items:center;gap:8px}
+.calTitle h2{margin:0;font-size:17px;letter-spacing:.25px;font-weight:600;flex:1}
+#closeTime{width:30px;height:30px;margin-right:-6px;color:#85888e}
+#rangeTime{font-size:12px;color:#7b8086;line-height:1.5;margin:1px 0 12px;font-variant-numeric:tabular-nums}
+.calNav{border-top:1px solid #eee;padding:11px 0 7px;gap:3px}
+.calNav .icon{width:32px;height:32px;color:#43474c}
+.calNav .icon:disabled{opacity:.2}
+.calNav .icon svg{width:17px;height:17px}
+#nextMonth svg{transform:rotate(180deg)}
+.calNav select{appearance:none;-webkit-appearance:none;padding:5px 22px 5px 8px;cursor:pointer;outline-offset:-1px;color:#21262a;font:inherit;font-weight:600;background:none;border:none}
+.calNav label{position:relative;display:flex;align-items:center;border-radius:6px}
+.calNav label:hover{background:#f2f5f4}
+.calNav label svg{width:15px;height:15px;position:absolute;right:3px;transform:rotate(-90deg);color:#656c72;pointer-events:none}
+.calNav #prevMonth{margin-right:auto}
+.calNav #nextMonth{margin-left:auto}
+.week,.monthDays{display:grid;grid-template-columns:repeat(7,1fr);text-align:center;align-items:center;font-variant-numeric:tabular-nums}
+.week{color:#8f9599;font-size:12px;height:26px}
+.monthDays{row-gap:2px;margin:3px 0 11px}
+.monthDays button{display:grid;place-items:center;position:relative;border-radius:50%;width:36px;height:36px;justify-self:center;line-height:1;font-size:14px}
+.monthDays button:disabled{color:#b5b9be;opacity:.64}
+.monthDays button:enabled:hover{background:#e9f6ef}
+.monthDays button.dot:after,.calMark:before{content:'';display:block;width:4px;height:4px;border-radius:50%;background:#08ad60}
+.monthDays button.dot:after{position:absolute;bottom:3px;left:calc(50% - 2px)}
+.monthDays button[aria-pressed=true],.monthDays button[aria-pressed=true]:hover{color:white;background:#0ba75c;font-weight:600}
+.monthDays button.dot[aria-pressed=true]:after{background:white}
+.calInfo{display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:12px;color:#81868d;min-height:19px}
+.calMark{display:flex;align-items:center;gap:5px}
+.calMark:before{width:5px;height:5px}
+.calClock{margin-top:12px;border-top:1px solid #eee;padding-top:15px;justify-content:space-between}
+.calClock strong{font-size:14px;font-weight:500;font-variant-numeric:tabular-nums}
+.calClock label{display:flex;gap:6px;align-items:center;font-size:12px;color:#747b82}
+.calClock input{width:72px;font-size:15px;font-variant-numeric:tabular-nums;text-align:center;border-radius:7px;background:#f4f5f6;height:34px;color:#242a2e;border:1px solid transparent;outline:none;user-select:text;-webkit-user-select:text}
+.calClock input:focus{background:white;border-color:#1bb268;box-shadow:0 0 0 2px #08b36115}
+#timeHint{margin:9px 0 18px;color:#7a8085;font-size:12px;min-height:18px;line-height:1.5}
+#timeHint.problem{color:#af411f}
+.calFoot{gap:14px}
+.calFoot .action{padding:6px 0;color:#47715c}
+#goTime{margin-left:auto;padding:8px 26px;border-radius:7px;background:#07aa5b;color:#fff;font-weight:500}
+#goTime:enabled:hover{background:#079e55}
+.record.located{position:relative;isolation:isolate}
+.located:before{content:'';position:absolute;inset:-7px -10px;border-radius:10px;background:#ddf3e5;z-index:-1}
+.located .day{font-weight:500;color:#127746;padding:7px 0 0;line-height:1.45;white-space:normal;margin-bottom:12px}
+.located .day:before{content:'';display:inline-block;background:#14ae65;width:6px;height:6px;border-radius:50%;margin:0 7px 2px 0}
+.head .compactAction{display:none}
+@media(max-width:990px){
+ .head .fullAction{display:none}
+ .head .compactAction{display:inline}
+ .head #jump,.head #here,.head #details{gap:4px;padding:0 6px}
+}
+@media(max-width:530px){
+ .head #jump,.head #here,.head #details{width:41px;min-height:46px;flex-direction:column;font-size:12px;gap:2px;padding:0}
+ .head #jump svg,.head #here svg,.head #details svg{width:18px;height:18px}
+}
+@media(max-width:355px),(max-height:590px){#timeline{padding:13px 14px}.monthDays button{width:31px;height:31px}.monthDays{margin-bottom:6px}#timeHint{margin-bottom:9px}.calNav{padding:6px 0}.calClock{margin-top:7px;padding-top:10px}.monthDays button.dot:after{height:3px;width:3px;bottom:2px}}
+@media(max-width:380px){.lamp{padding-bottom:95px}.scope button{font-size:12px}#tools{gap:2px}}
+@media(max-height:340px){.rail .badge{display:none}.rail{padding:4px 0;gap:4px}.rail button{height:48px}}
+
+
+/* The finder and the conversation share the reading pane. */
+#finder{min-width:0;min-height:0;height:100%;background:#fff}
+.app.searching main,.app:not(.searching) #finder{display:none}
+#back{display:none}
+.app.context #back,.textBack{display:flex;align-items:center;gap:3px;width:auto;font-size:13px;white-space:nowrap;border-radius:7px;color:#126c44;padding:6px 9px 6px 4px;background:#e6f1eb}
+.textBack:hover,.app.context #back:hover{background:#d8eae1}
+.textBack svg,.head #back svg{height:17px;width:17px}
+.finderHead{display:flex;align-items:center;gap:14px;flex:none;min-height:var(--head);padding:9px 20px;background:#f6f6f6;border-bottom:1px solid var(--line)}
+.finderHead h2{font-weight:550;flex:1;font-size:17px;margin:0}
+.finderHead .scope{flex:none;min-width:164px}
+.scope button{white-space:nowrap}
+.criteria{display:flex;align-items:center;gap:10px 12px;padding:14px 20px 4px;flex-wrap:wrap}
+.criteria,.topics,.status{flex:none;background:#fafafa}
+.criteria .input{background:#eee;flex:1 1 224px;height:35px}
+.criteria .input:focus-within,.picker .input:focus-within{background:white}
+.refine,.facet,.chips,.topics,.moreType{display:flex;align-items:center}
+.refine{gap:9px;min-width:0;flex-wrap:wrap}
+.facet{gap:6px;min-width:0;max-width:220px;border:1px solid #ddd;background:white;padding:7px 12px;border-radius:7px;font-size:13px;height:34px}
+.facet svg{width:17px;height:17px}
+.facet.selected{background:#eef9f2;border-color:#98cbb0;color:#116943}
+.facet:hover{border-color:#62af89}
+#resetFilters{padding:5px;white-space:nowrap;flex:none}
+.topics{padding:6px 16px 9px;gap:2px;flex-wrap:wrap;border-bottom:1px solid var(--line)}
+#quick{padding:7px 16px;flex:none;background:#f6f6f6}
+.chips{display:contents}
+.chips button,.moreType{display:flex;align-items:center;justify-content:center;flex:none;gap:4px;border-radius:6px;padding:0 12px;min-height:31px;font-size:13px;white-space:nowrap;color:#343b38}
+.chips button:hover,.moreType:hover{background:#00000009}
+.chips button[aria-pressed=true],.moreType.selected{background:#deede5;color:#0b6c41;font-weight:550}
+.moreType{position:relative;padding-right:7px}
+.moreType svg{transform:rotate(-90deg);width:13px;height:13px}
+.moreType select{position:absolute;inset:0;width:100%;max-width:none;opacity:0;height:100%;cursor:pointer}
+.moreType:focus-within{outline:2px solid var(--accent)}
+.status{padding:6px 20px;min-height:39px;border-top:0;border-bottom:1px solid #e7e8e7}
+#pages{gap:10px;border:0;padding:0;white-space:nowrap}
+#page{font-variant-numeric:tabular-nums;padding:3px 5px;border-radius:5px}
+#page:after{content:' ▾';color:var(--accent)}
+#page:hover{color:var(--accent);background:#eee}
+#results{overflow-anchor:none}
+#results:focus,#messages:focus{outline:none}
+#results .hit{border:0;gap:11px;padding:15px 0;min-height:70px}
+#results .hit .line strong{font-size:14px}
+#results .line time{font-size:12px}
+#results .hit .snippet{font-size:14px;color:#3a3d42}
+#results .hit .avatar{width:37px;height:37px}
+#results .hit:hover,#results .hit[aria-current=true]{background:none}
+.matchRow{display:flex;align-items:flex-start;gap:8px 18px;padding:0 20px;border-bottom:1px solid #ebebeb}
+.matchRow:hover,.galleryCard:hover{background:#f6f8f7}
+.matchRow.chosen,.galleryCard.chosen{background:#edf7f1;box-shadow:inset 3px 0 var(--accent)}
+.matchRow .hit{flex:1}
+.matchRow .actions{display:flex;flex-direction:column;align-items:flex-end;justify-content:center;gap:7px;padding:14px 0;flex:none;min-height:68px}
+.matchRow .actions .action,.galleryCard .action{color:#13734b}
+.resultMedia{margin:0 0 15px 47px;max-width:calc(100% - 47px)}
+.resultMedia .voice,.resultMedia .card{background:#edf5f0;--bubble:#edf5f0}
+.resultMedia .unavailable{background:#f2f2f3;--bubble:#f2f2f3!important}
+.resultMedia .media img{width:145px;height:106px}
+.hitColumn{flex:1;min-width:0}
+.srOnly{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.gridMode{display:grid;grid-auto-rows:max-content;grid-template-columns:repeat(auto-fill,minmax(176px,1fr));gap:18px 14px;align-content:start;padding:16px 20px 24px}
+.gridMode>.blank,.gridMode>.readMore{grid-column:1/-1}
+.galleryCard{min-width:0;align-self:start;border-radius:8px;overflow:hidden}
+.galleryCard.chosen{box-shadow:0 0 0 2px var(--accent)}
+.tile{position:relative;display:flex;width:100%;aspect-ratio:1.3;background:#efefef;align-items:center;justify-content:center;border-radius:8px;overflow:hidden;cursor:zoom-in}
+.tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.tile.emote img{object-fit:contain}
+.tile:hover img{filter:brightness(.96)}
+.tile .absent{display:flex;flex-direction:column;align-items:center;gap:8px;padding:12px;font-size:12px;color:#60666c;overflow-wrap:anywhere}
+.tile .absent svg{width:24px;height:24px}
+#results .galleryCard .hit{gap:0;min-height:0;padding:8px 3px 4px;align-items:flex-start}
+#results .galleryCard .line{display:block}
+#results .galleryCard .line strong{font-size:13px}
+#results .galleryCard time{display:block;margin-top:3px;font-size:11px}
+.galleryCard .snippet,.galleryCard .preview{font-size:12px;margin:2px 0}
+.galleryCard .identity{font-size:11px}
+.contextHint{font-size:12px;color:#18764f;margin-left:7px;white-space:nowrap}
+#results .blank p{max-width:380px}
+#results .blank .action{margin-top:5px}
+.picker{width:min(360px,calc(100vw - 26px));max-width:none;padding:18px 20px;max-height:calc(100dvh - 30px);overflow:auto}
+.picker .scope{margin:15px 0}
+.picker .input{margin-top:14px}
+.picker p{color:#64696e;font-size:13px;margin:11px 0;overflow-wrap:anywhere}
+.picker p.problem{color:#a43616}
+.dateLine,.pickerActions{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.dateLine{margin:12px 0}
+.picker input[type=date],#pageNumber{font:inherit;font-variant-numeric:tabular-nums;border:1px solid #d7d9d7;padding:6px 9px;background:#fff;color:var(--ink);border-radius:6px}
+.picker input[type=date]{width:173px}
+.picker input:focus-visible:not(#memberName){outline:2px solid var(--accent)}
+.pickerActions{justify-content:flex-end;border-top:1px solid #eee;margin-top:14px;padding-top:14px}
+.pickerActions>:first-child{margin-right:auto}
+#lastWeek{padding:4px 0;font-size:13px}
+#personDialog{width:min(390px,calc(100vw - 26px))}
+#personDialog .pickerActions{flex-wrap:wrap;gap:10px}
+@media(max-width:380px){#personDialog .pickerActions{font-size:13px}#applyPeople{padding:7px 10px}}
+.primary{border-radius:7px;background:#078350;color:#fff;padding:7px 17px;font-weight:500}
+#pageDialog{width:min(300px,94vw)}
+#pageNumber{width:90px}
+#memberList{max-height:min(40dvh,330px)}
+.person{display:flex;align-items:center;gap:10px;padding:8px 5px;border-radius:6px;cursor:pointer;min-width:0}
+.person:hover,.person[aria-pressed=true]{background:#ebf5ef}
+.person input{width:17px;height:17px;margin:0;flex:none;accent-color:var(--accent)}
+.person .avatar{width:31px;height:31px;font-size:14px}
+.person small{color:var(--muted);white-space:nowrap}
+.person .one{flex:1}
+#fullText{width:min(680px,94vw);padding:17px 20px;max-height:86dvh}
+#fullBody{max-height:64dvh;white-space:pre-wrap;overflow-wrap:anywhere;font-size:15px;line-height:1.75;padding:14px 4px;border-top:1px solid #eee;margin-top:10px}
+.lightHead{position:absolute;top:0;left:0;right:0;z-index:2;display:flex;gap:16px;align-items:center;padding:10px 18px;background:#151616ee;font-size:13px}
+#light .lightHead .icon{position:static;flex:none}
+#imageCaption{flex:1;color:#e4e4e4}
+#imageCount{font-variant-numeric:tabular-nums;flex:none}
+#imageContext{border-radius:6px;padding:7px 11px;background:#ffffff18;white-space:nowrap}
+#imageContext:hover{background:#ffffff33}
+#light .stepImage{position:absolute;top:50%;transform:translateY(-50%);height:46px;width:46px;display:grid;place-items:center;border:1px solid #ffffff47;border-radius:50%;background:#111a;color:#fff;z-index:1}
+#light .stepImage:hover{background:#444d}
+#prevImage{left:16px}
+#nextImage{right:16px}
+#nextImage svg{transform:rotate(180deg)}
+#imageProblem{color:#eee;max-width:70%;text-align:center;font-size:15px;overflow-wrap:anywhere}
+#light .lamp{padding-top:60px}
+#tools span{font-size:12px}
+@media(min-width:731px) and (max-width:1120px){
+ .chips button,.moreType{padding:0 8px}
+ .topics,#quick{padding-left:12px;padding-right:12px}
+ .finderHead,.criteria{padding-left:14px;padding-right:14px}
+}
+@media(max-width:910px){
+ .criteria{gap:9px}
+ .finderHead{gap:9px}
+ .finderHead h2{font-size:15px}
+ .gridMode{grid-template-columns:repeat(auto-fill,minmax(149px,1fr))}
+ #finder .refine{width:100%}
+ #people{max-width:160px}
+}
+@media(max-width:730px){
+ .app.searching .pane,.app.searching main{display:none}
+ #back{display:flex;align-items:center;justify-content:center}
+ #finder{height:100%}
+ #finder:not([hidden]){display:flex}
+ .finderHead{padding:6px 11px;gap:10px;flex-wrap:wrap}
+ .finderHead h2{font-size:15px}
+ .finderHead .scope{min-width:148px}
+ .chips button,.moreType{padding:0 10px;min-height:32px}
+ .criteria{padding:10px 12px 3px;gap:8px}
+ .topics,#quick{padding:5px 8px 7px}
+ .refine{gap:7px}
+ .facet{padding:6px 9px;font-size:13px}
+ .status{padding:5px 12px;gap:6px;flex-wrap:wrap}
+ #pages{gap:7px}
+ .matchRow{padding:0 13px;gap:6px}
+ #results .hit{gap:8px}
+ .matchRow .actions .action{font-size:12px}
+ #results .hit .line{flex-wrap:wrap;gap:3px 6px}
+ .gridMode{grid-template-columns:repeat(auto-fill,minmax(136px,1fr));gap:13px 10px;padding:11px}
+ .galleryCard .contextHint{font-size:11px;margin-left:3px}
+ .resultMedia{margin-left:0;max-width:100%}
+ .lightHead{padding:8px 10px;gap:8px}
+ .lightHead .icon{width:32px;height:32px}
+ #imageContext{font-size:12px;padding:6px}
+ #light .stepImage{height:38px;width:38px}
+ #prevImage{left:8px}#nextImage{right:8px}
+ #tools .keyHint{display:none}
+ #tools{bottom:10px}
+ #tools a,#tools button{padding:7px}
+ .picker input{font-size:16px}
+}
+@media(max-width:460px){
+ .finderHead .scope{margin-left:auto}
+ .chips button,.moreType{padding:0 8px}
+ #results .hit .line time{font-size:11px}
+ #results .line strong{flex-basis:100%}
+ #finder .refine{flex-wrap:wrap}
+ #finder .refine #dates.selected{width:100%;max-width:100%;justify-content:center}
+ #finder .refine #dates.selected + #people{flex:1;max-width:calc(100% - 110px)}
+ #resetFilters{margin-left:auto}
+ .facet{max-width:49%}
+ .matchRow .actions{gap:9px}
+ .matchRow .actions .action{white-space:nowrap;line-height:1.4}
+}
+@media(max-width:495px),(min-width:731px) and (max-width:808px){
+ .topics{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:1px 3px}
+ .chips button,.moreType{padding:0 2px;font-size:13px;min-height:33px}
+ .moreType{grid-column:span 2}
+}
+@media(max-width:350px){
+ .finderHead h2{order:3;flex-basis:100%}
+ .finderHead .scope{min-width:138px}
+ .facet{padding:6px 7px;max-width:44%}
+ #results .galleryCard .hit{flex-wrap:wrap;gap:2px}
+ .contextHint{margin-left:0}
+}
+@media(max-height:480px){
+ #finder{overflow:auto;display:block}
+ #results{height:auto;overflow:visible;min-height:55vh}
+ #finder .finderHead{min-height:40px}
+ #finder .criteria{padding-top:6px}
+}
+
+.readerLanguage{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:5px;cursor:pointer}
+.readerLanguage select{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+.readerLanguage:focus-within{outline:2px solid #169961;outline-offset:2px;border-radius:6px}
+.readerLanguage:hover{color:var(--accent)}
+.rail .readerLanguage{margin-top:auto;flex-direction:column;gap:4px;width:48px;min-height:50px;font-size:12px}
+.rail .readerLanguage:hover{color:white;background:#ffffff0d;border-radius:7px}
+.rail #about{margin-top:0}
+.filters .readerLanguage{width:26px;height:34px;flex:none;color:#176947}
+#info .readerLanguage{color:#176947;font-size:13px;margin-top:14px}
+#info .readerLanguage span{display:none}
+#info .readerLanguage svg{width:17px;height:17px}
+:lang(en) .chips button,:lang(en) .moreType{padding-inline:8px}
+html:lang(en) .head .icon{white-space:nowrap}
+html:lang(en) .count{white-space:nowrap}
+.filters .readerLanguage span{display:none}
+html:lang(en) #info dt{min-width:0;max-width:65%}
+html:lang(en) #info dd{min-width:0}
+html:lang(en) #info .viewMessages{white-space:nowrap}
+html:lang(en) #info{width:min(460px,calc(100vw - 24px))}
+html:lang(en) #yearPick,html:lang(en) #monthPick{font-variant-numeric:tabular-nums}
+@media(max-width:1050px){
+ html:lang(en) .head .fullAction{display:none}
+ html:lang(en) .head .compactAction{display:inline}
+ html:lang(en) .head #jump,html:lang(en) .head #here,html:lang(en) .head #details{gap:4px;padding-inline:4px}
+}
+@media(max-width:555px),(min-width:731px) and (max-width:910px){
+ html:lang(en) .chips button,html:lang(en) .moreType{font-size:12px;padding-inline:2px}
+ html:lang(en) .topics{gap:2px}
+ html:lang(en) .head #jump,html:lang(en) .head #here,html:lang(en) .head #details{width:auto;min-width:44px;flex-direction:column;gap:1px;font-size:11px}
+ html:lang(en) .head .compactAction{font-size:11px}
+ html:lang(en) .head{gap:4px}
+ html:lang(en) .head #back span{max-width:66px;white-space:normal;font-size:11px}
+}
+@media(max-width:390px){
+ html:lang(en) .filters{gap:5px;padding-inline:8px}
+ html:lang(en) .filters .readerLanguage{width:22px}
+ html:lang(en) #mobileSearch svg,html:lang(en) #mobileInfo svg{display:none}
+ html:lang(en) .chips button,html:lang(en) .moreType{font-size:11px}
+}
+@media(max-height:480px){.rail{min-height:0;overflow-y:auto;padding-block:6px;gap:4px}.rail .badge{display:none}}
+</style>
+</head>
+<body>
+<noscript>此阅读器需要本地脚本。请用浏览器打开来源可信的导出网页，或查看一起导出的 TXT 文本。</noscript>
+<svg width="0" height="0" aria-hidden="true" style="position:absolute;width:0;height:0">
+<defs>
+<symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.25"/><ellipse cx="12" cy="12" rx="4.1" ry="9.25"/><path d="M3 9h18M3 15h18"/></symbol>
+<symbol id="i-chat" viewBox="0 0 24 24"><path class="fill" d="M21.2 11.2c0 4.8-4.2 8.5-9.3 8.5-1.1 0-2.3-.2-3.3-.5l-4.1 2 .8-3.9a8 8 0 0 1-2.6-6.1C2.7 6.5 6.8 3 12 3s9.2 3.5 9.2 8.2Z"/></symbol>
+<symbol id="i-find" viewBox="0 0 24 24"><circle cx="10.4" cy="10.4" r="7.3"/><path d="m16 16 5.2 5.2"/></symbol>
+<symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M12 11v5m0-9h.02" stroke-width="2.2"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+<symbol id="i-clear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="currentColor"/><path d="m8.5 8.5 7 7m0-7-7 7" stroke="white"/></symbol>
+<symbol id="i-back" viewBox="0 0 24 24"><path d="m15.3 4.6-7.4 7.4 7.4 7.4"/></symbol>
+<symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="16.5" rx="3"/><path d="M7.5 2.6v4m9-4v4M3 10h18"/><path stroke-width="2.2" d="M8 14h.01m4 0h.01m4 0h.01M8 17.5h.01m4 0h.01"/></symbol>
+<symbol id="i-more" viewBox="0 0 24 24"><path stroke-width="3" d="M4.8 12h.1m7.1 0h.1m7 0h.1"/></symbol>
+<symbol id="i-down" viewBox="0 0 24 24"><path d="M12 3v17m-7-7 7 7 7-7"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><path d="M5.5 4.8c0-1.1.8-1.5 1.7-1l12.7 7.1c1 .7 1 1.5 0 2.2L7.2 20.2c-.9.6-1.7.1-1.7-1Z"/></symbol>
+<symbol id="i-pause" viewBox="0 0 24 24"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></symbol>
+<symbol id="i-save" viewBox="0 0 24 24"><path d="M12 3v13m-5-5 5 5 5-5M4 16v4h16v-4"/></symbol>
+<symbol id="i-picture" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9.5" r="1.5"/><path d="m4 18 5-5 3 3 4-5 5 6"/></symbol>
+<symbol id="i-people" viewBox="0 0 24 24"><circle cx="9" cy="8" r="4"/><path d="M2 21v-2a7 5 0 0 1 14 0v2M16 4a4 4 0 0 1 0 8M18 14q4 1 4 5v2"/></symbol>
+<symbol id="i-file" viewBox="0 0 24 24"><path d="M5 3h9l5 5v13H5ZM14 3v5h5M8 12h8m-8 4h5"/></symbol>
+<symbol id="i-audio" viewBox="0 0 24 24"><path d="M4 10v4m4-8v12m4-15v18m4-14v10m4-7v4"/></symbol>
+<symbol id="i-video" viewBox="0 0 24 24"><rect x="2" y="5" width="14" height="14" rx="2"/><path d="m16 10 6-4v12l-6-4"/></symbol>
+</defs>
+</svg>
+<div class="app" id="app">
+<nav class="rail" aria-label="主菜单">
+<div class="badge" aria-hidden="true"><svg viewBox="0 0 40 40"><circle cx="26" cy="12" r="6" fill="#fff3d5"/><path d="M0 15 10 10 27 29 40 23V40H0" fill="#7eaaa2"/><path d="m0 38 17-14 5 2 13-9 5 3v20H0" fill="#467977"/><path d="M0 22q18 4 29 18H0" fill="#345859"/></svg></div>
+<button id="browseBtn" class="on" title="查找联系人和群聊（⌘K）" aria-label="聊天列表" aria-pressed="true"><svg><use href="#i-chat"/></svg>聊天</button>
+<button id="findBtn" title="搜索消息和文件名（⌘F）" aria-label="搜索消息和文件名" aria-pressed="false"><svg><use href="#i-find"/></svg>搜消息</button>
+<label class="readerLanguage"><svg aria-hidden="true"><use href="#i-globe"/></svg><span aria-hidden="true"></span><select id="language" aria-label="界面语言" title="界面语言"><option value="system">跟随系统</option><option value="zh-Hans">简体中文</option><option value="zh-Hant">繁體中文</option><option value="en">English</option></select></label>
+<button id="about" title="导出说明和使用帮助" aria-label="导出说明和使用帮助"><svg><use href="#i-info"/></svg>说明</button>
+</nav>
+<aside class="pane" aria-label="聊天和搜索结果">
+<section id="browse">
+<div class="filters">
+<div class="input"><label for="filter"><svg><use href="#i-find"/></svg></label><input id="filter" aria-label="查找联系人、群名或账号" placeholder="联系人、群名或账号" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="200"><kbd id="key">⌘K</kbd><button id="erase" title="清空" aria-label="清空聊天筛选" hidden><svg><use href="#i-clear"/></svg></button></div>
+<button class="icon mobile" id="mobileSearch" title="搜索消息和文件名"><svg><use href="#i-find"/></svg>搜消息</button>
+<label class="readerLanguage mobile"><svg aria-hidden="true"><use href="#i-globe"/></svg><span aria-hidden="true"></span><select id="mobileLanguage" aria-label="界面语言" title="界面语言"><option value="system">跟随系统</option><option value="zh-Hans">简体中文</option><option value="zh-Hant">繁體中文</option><option value="en">English</option></select></label>
+<button class="icon mobile" id="mobileInfo" title="导出说明和使用帮助" aria-label="导出说明和使用帮助"><svg><use href="#i-info"/></svg>说明</button>
+</div>
+<button id="coverage" hidden><svg><use href="#i-info"/></svg><span id="coverageText"></span>详情</button>
+<button id="searchMessages" hidden><svg><use href="#i-find"/></svg><span id="searchLabel" class="one"></span></button>
+<div id="chats" class="scroll" aria-label="聊天列表"></div>
+</section>
+</aside>
+<section id="finder" aria-label="查找聊天记录" hidden>
+<div class="finderHead">
+<button id="closeSearch" class="textBack"><svg><use href="#i-back"/></svg><span id="closeLabel">返回聊天</span></button>
+<h2 id="searchTitle" class="one">查找聊天记录</h2>
+<div class="scope" role="group" aria-label="搜索范围"><button id="all" aria-pressed="true">全部聊天</button><button id="one" aria-pressed="false">当前聊天</button></div>
+</div>
+<div class="criteria">
+<div class="input"><label for="query"><svg><use href="#i-find"/></svg></label><input id="query" aria-label="搜索消息正文和文件名" placeholder="搜索消息或文件名，多个词用空格分开" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="200"><button id="clear" aria-label="清空关键词" title="清空关键词" hidden><svg><use href="#i-clear"/></svg></button></div>
+<div class="refine">
+<button id="dates" class="facet" aria-haspopup="dialog"><svg><use href="#i-calendar"/></svg><span class="one" id="datesLabel">日期</span></button>
+<button id="people" class="facet" aria-haspopup="dialog"><svg><use href="#i-people"/></svg><span class="one" id="peopleLabel">发言人</span></button>
+<button id="resetFilters" class="action" title="清除关键词、日期、发言人和消息类型">清空搜索条件</button>
+</div>
+</div>
+<div class="topics" id="types" role="group" aria-label="筛选消息类型">
+<div class="chips" id="chips"></div>
+<label class="moreType"><span id="typeLabel">更多类型</span><svg><use href="#i-back"/></svg>
+<select id="messageType" aria-label="消息类型或导出提示" title="按类型或导出时的提示查找，可不输入关键词">
+<option value="">全部类型</option><option value="text">文字</option><option value="image">图片</option><option value="audio">语音</option><option value="video">视频</option><option value="file">文件</option><option value="link">链接</option><option value="sticker">表情包</option>
+<option value="quote">引用</option><option value="applet">小程序</option><option value="payment">转账与红包</option><option value="system">系统通知</option><option value="other">其他消息</option>
+<optgroup label="导出时的提示"><option value="missing">媒体缺失</option><option value="unreadable">正文读不出</option></optgroup>
+</select></label>
+</div>
+<div id="progress" hidden><div id="bar"></div></div>
+<div class="status" id="status"><span id="report" role="status"></span><button id="cancel" class="action" hidden>停止搜索</button><button id="retrySearch" class="action" hidden>重新搜索</button>
+<div id="pages" hidden><button class="action" id="prev">上一页</button><button id="page" aria-label="跳转到结果页" title="输入页码跳转"></button><button class="action" id="next">下一页</button></div>
+</div>
+<div id="results" class="scroll" aria-label="搜索结果" tabindex="0"></div>
+</section>
+<main>
+<header class="head">
+<button class="icon" id="back" aria-label="返回列表"><svg><use href="#i-back"/></svg><span id="backLabel"></span></button>
+<div class="heading"><div><h1 class="one" id="title">聊天记录</h1><div class="identity one" id="identity" hidden></div></div><span class="count" id="count"></span></div>
+<button class="icon" id="jump" title="按时间跳转" aria-label="按时间跳转"><svg><use href="#i-calendar"/></svg><span class="fullAction">按日期跳转</span><span class="compactAction">日期</span></button>
+<button class="icon" id="here" title="在当前聊天中搜索（⇧⌘F）" aria-label="在当前聊天中搜索"><svg><use href="#i-find"/></svg><span class="fullAction">搜当前聊天</span><span class="compactAction">搜索</span></button>
+<button class="icon" id="details" title="查看聊天详情" aria-label="查看聊天详情"><svg><use href="#i-info"/></svg><span class="fullAction">聊天详情</span><span class="compactAction">详情</span></button>
+</header>
+<div id="quick" class="topics" role="group" aria-label="直接查看当前聊天" hidden>
+<div id="quickChips" class="chips"></div>
+<label class="moreType">更多类型<svg><use href="#i-back"/></svg><select id="quickMore" aria-label="更多消息类型"><option value="">更多类型</option><option value="quote">引用</option><option value="applet">小程序</option><option value="payment">转账与红包</option><option value="system">系统通知</option><option value="other">其他消息</option><option value="missing">媒体缺失</option><option value="unreadable">正文读不出</option></select></label>
+</div>
+<div class="scroll" id="messages" tabindex="0" aria-label="消息记录">
+<button class="readMore" id="earlier" hidden>查看更早的消息</button>
+<div id="records"></div>
+<button class="readMore" id="later" hidden>查看后续消息</button>
+</div>
+<div id="state" class="blank emptyMain" role="status" hidden></div>
+<button id="latest" hidden><svg><use href="#i-down"/></svg>回到最新</button>
+</main>
+</div>
+<dialog id="timeline" aria-labelledby="timeTitle">
+<div class="calTitle"><h2 id="timeTitle">按时间跳转</h2><button class="icon" id="closeTime" aria-label="关闭日历"><svg><use href="#i-x"/></svg></button></div>
+<div id="rangeTime"></div>
+<div class="calNav">
+<button class="icon" id="prevMonth" aria-label="上个月"><svg><use href="#i-back"/></svg></button>
+<label><select id="yearPick" aria-label="年份"></select><svg><use href="#i-back"/></svg></label>
+<label><select id="monthPick" aria-label="月份"></select><svg><use href="#i-back"/></svg></label>
+<button class="icon" id="nextMonth" aria-label="下个月"><svg><use href="#i-back"/></svg></button>
+</div>
+<div class="week" aria-hidden="true"><span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span><span>日</span></div>
+<div id="monthDays" class="monthDays" role="group" aria-label="选择日期"></div>
+<div class="calInfo"><span class="calMark">有消息</span><span id="dayCount" aria-live="polite"></span></div>
+<div class="calClock">
+<strong id="dateChosen"></strong>
+<label>时间 <input id="clock" type="text" inputmode="numeric" enterkeyhint="go" autocomplete="off" maxlength="5" placeholder="00:00" aria-label="时间，24 小时制" title="可输入 14:30 或 1430"></label>
+</div>
+<div id="timeHint" role="status"></div>
+<div class="calFoot"><button id="firstTime" class="action">最早一条</button><button id="lastTime" class="action">最新一条</button><button id="goTime">跳转</button></div>
+</dialog>
+<dialog id="info" aria-labelledby="infoTitle"><button class="icon" id="closeInfo" aria-label="关闭"><svg><use href="#i-x"/></svg></button><h2 id="infoTitle"></h2><dl id="fields"></dl><p id="note"></p><label class="readerLanguage"><svg aria-hidden="true"><use href="#i-globe"/></svg>界面语言<span aria-hidden="true"></span><select id="infoLanguage" aria-label="界面语言" title="界面语言"><option value="system">跟随系统</option><option value="zh-Hans">简体中文</option><option value="zh-Hant">繁體中文</option><option value="en">English</option></select></label>
+</dialog>
+<dialog id="dateDialog" class="picker" aria-labelledby="dateTitle">
+<div class="calTitle"><h2 id="dateTitle">按消息日期查找</h2><button class="icon" id="closeDates" aria-label="取消日期筛选"><svg><use href="#i-x"/></svg></button></div>
+<div class="scope" role="group" aria-label="日期范围"><button id="singleDay" aria-pressed="true">某一天</button><button id="dateRange" aria-pressed="false">一段时间</button></div>
+<label class="dateLine"><span id="startLabel">选择日期</span><input type="date" id="startDate" required></label>
+<label class="dateLine" id="endLine" hidden>结束日期<input type="date" id="endDate" required></label>
+<p id="dateHint" role="status"></p>
+<button id="lastWeek" class="action">选最后 7 天</button>
+<div class="pickerActions"><button id="allDates" class="action">取消日期限制</button><button class="primary" id="applyDates">按日期筛选</button></div>
+</dialog>
+<dialog id="personDialog" class="picker" aria-labelledby="personTitle">
+<div class="calTitle"><h2 id="personTitle">选择发言人</h2><button class="icon" id="closePeople" aria-label="取消选择发言人"><svg><use href="#i-x"/></svg></button></div>
+<div class="input"><label for="memberName"><svg><use href="#i-find"/></svg></label><input id="memberName" placeholder="搜索发言人" aria-label="搜索发言人" autocomplete="off" spellcheck="false" maxlength="120"></div>
+<p id="memberInfo" role="status"></p><div id="memberList" class="scroll"></div>
+<div class="pickerActions"><button id="allPeople" class="action">清空勾选</button><button id="cancelPeople">取消</button><button class="primary" id="applyPeople">不限发言人</button></div>
+</dialog>
+<dialog id="pageDialog" class="picker" aria-labelledby="pageTitle">
+<div class="calTitle"><h2 id="pageTitle">跳到第几页</h2><button id="closePage" class="icon" aria-label="取消跳页"><svg><use href="#i-x"/></svg></button></div>
+<div class="pickerActions"><input id="pageNumber" type="number" inputmode="numeric" min="1" step="1" aria-label="页码"><span id="pageCount"></span><button class="primary" id="goPage">跳转</button></div>
+</dialog>
+<dialog id="fullText" aria-labelledby="fullTitle">
+<div class="calTitle"><h2 class="one" id="fullTitle">查看全文</h2><button id="fullContext" class="action">查看前后消息</button><button id="closeFull" class="icon" aria-label="收起全文"><svg><use href="#i-x"/></svg></button></div>
+<div id="fullBody" class="scroll" tabindex="0"></div>
+</dialog>
+<dialog id="light" aria-label="查看图片">
+<div class="lightHead"><button class="icon" id="closeLight" aria-label="关闭图片" title="收起大图（空格或 Esc）"><svg><use href="#i-x"/></svg></button>
+<div class="one" id="imageCaption"></div><span id="imageCount"></span><button id="imageContext">查看前后消息</button></div>
+<div class="lamp" id="lamp"><img id="large" alt="聊天图片"><div id="imageProblem" hidden></div></div>
+<button class="stepImage" id="prevImage" aria-label="上一张" title="上一张（←）"><svg><use href="#i-back"/></svg></button>
+<button class="stepImage" id="nextImage" aria-label="下一张" title="下一张（→）"><svg><use href="#i-back"/></svg></button>
+<div id="tools"></div>
+</dialog>
+<script src="data/index.js"></script>
+<script>
+'use strict';
+(() => {
+// Only local UI labels are translated. Capture the static shell before any
+// names, messages, attachment names or search text are added to the DOM.
+const translations={
+ "微信聊天导出 · 离线阅读": ["微信聊天匯出 · 離線閱讀", "WeChatExport · Offline Reader"],
+ "此阅读器需要本地脚本。请用浏览器打开来源可信的导出网页，或查看一起导出的 TXT 文本。": ["此閱讀器需要本機腳本。請用瀏覽器開啟來源可信的匯出網頁，或查看一起匯出的 TXT 文字。", "This reader uses local scripts. Open the trusted export in a browser or read the accompanying text file."],
+ "主菜单": ["主選單", "Main menu"],
+ "查找联系人和群聊（⌘K）": ["尋找聯絡人和群組（⌘K）", "Find contacts and groups (⌘K)"],
+ "聊天列表": ["聊天列表", "Chats"],
+ "聊天": ["聊天", "Chats"],
+ "搜索消息和文件名（⌘F）": ["搜尋訊息和檔名（⌘F）", "Search messages and file names (⌘F)"],
+ "搜索消息和文件名": ["搜尋訊息和檔名", "Search messages and file names"],
+ "搜消息": ["搜訊息", "Search"],
+ "导出说明和使用帮助": ["匯出資訊與使用說明", "Export details and help"],
+ "说明": ["說明", "Help"],
+ "聊天和搜索结果": ["聊天和搜尋結果", "Chats and search results"],
+ "查找联系人、群名或账号": ["尋找聯絡人、群組名稱或帳號", "Find a contact, group or account"],
+ "联系人、群名或账号": ["聯絡人、群組名稱或帳號", "Name, group or account"],
+ "清空": ["清除", "Clear"],
+ "清空聊天筛选": ["清除聊天篩選", "Clear chat filter"],
+ "详情": ["詳情", "Details"],
+ "查找聊天记录": ["搜尋聊天記錄", "Search Messages"],
+ "返回聊天": ["返回聊天", "Back to Chat"],
+ "搜索范围": ["搜尋範圍", "Search scope"],
+ "全部聊天": ["全部聊天", "All chats"],
+ "当前聊天": ["目前聊天", "This chat"],
+ "搜索消息正文和文件名": ["搜尋訊息內容和檔名", "Search messages and file names"],
+ "搜索消息或文件名，多个词用空格分开": ["搜尋訊息或檔名，多個關鍵字以空格分隔", "Search messages or files"],
+ "清空关键词": ["清除關鍵字", "Clear keywords"],
+ "日期": ["日期", "Date"],
+ "发言人": ["發言者", "Senders"],
+ "清除关键词、日期、发言人和消息类型": ["清除關鍵字、日期、發言者和訊息類型", "Clear keywords, dates, senders and type"],
+ "清空搜索条件": ["清除篩選條件", "Clear filters"],
+ "筛选消息类型": ["篩選訊息類型", "Filter by message type"],
+ "更多类型": ["更多類型", "More"],
+ "消息类型或导出提示": ["訊息類型或匯出提示", "Message type or export issue"],
+ "按类型或导出时的提示查找，可不输入关键词": ["按類型或匯出時的提示尋找，可不輸入關鍵字", "Find messages by type or export issue, even without a keyword"],
+ "全部类型": ["全部類型", "All types"],
+ "文字": ["文字", "Text"],
+ "图片": ["圖片", "Photos"],
+ "语音": ["語音", "Voice"],
+ "视频": ["影片", "Videos"],
+ "文件": ["檔案", "Files"],
+ "链接": ["連結", "Links"],
+ "表情包": ["貼圖", "Stickers"],
+ "引用": ["引用", "Replies"],
+ "小程序": ["小程式", "Mini Programs"],
+ "转账与红包": ["轉帳與紅包", "Payments & Red Packets"],
+ "系统通知": ["系統通知", "System notices"],
+ "其他消息": ["其他訊息", "Other messages"],
+ "导出时的提示": ["匯出時的提示", "Export issues"],
+ "媒体缺失": ["媒體缺失", "Missing media"],
+ "正文读不出": ["內容讀不出", "Unreadable text"],
+ "停止搜索": ["停止搜尋", "Stop"],
+ "重新搜索": ["重新搜尋", "Search again"],
+ "上一页": ["上一頁", "Previous"],
+ "跳转到结果页": ["跳轉到結果頁", "Go to results page"],
+ "输入页码跳转": ["輸入頁碼跳轉", "Enter a page number"],
+ "下一页": ["下一頁", "Next"],
+ "搜索结果": ["搜尋結果", "Search results"],
+ "返回列表": ["返回列表", "Back to Chats"],
+ "聊天记录": ["聊天記錄", "Chat History"],
+ "按时间跳转": ["按時間跳轉", "Jump to time"],
+ "按日期跳转": ["按日期跳轉", "Jump to Date"],
+ "在当前聊天中搜索（⇧⌘F）": ["在目前聊天中搜尋（⇧⌘F）", "Search this chat (⇧⌘F)"],
+ "在当前聊天中搜索": ["在目前聊天中搜尋", "Search this chat"],
+ "搜当前聊天": ["搜目前聊天", "Search Chat"],
+ "搜索": ["搜尋", "Search"],
+ "查看聊天详情": ["查看聊天詳情", "View chat details"],
+ "聊天详情": ["聊天詳情", "Chat Details"],
+ "直接查看当前聊天": ["直接查看目前聊天", "Browse this chat"],
+ "更多消息类型": ["更多訊息類型", "More message types"],
+ "消息记录": ["訊息記錄", "Messages"],
+ "查看更早的消息": ["查看更早的訊息", "Load earlier messages"],
+ "查看后续消息": ["查看後續訊息", "Load later messages"],
+ "回到最新": ["回到最新", "Latest"],
+ "关闭日历": ["關閉行事曆", "Close calendar"],
+ "上个月": ["上個月", "Previous month"],
+ "年份": ["年份", "Year"],
+ "月份": ["月份", "Month"],
+ "下个月": ["下個月", "Next month"],
+ "一": ["一", "Mo"],
+ "二": ["二", "Tu"],
+ "三": ["三", "We"],
+ "四": ["四", "Th"],
+ "五": ["五", "Fr"],
+ "六": ["六", "Sa"],
+ "日": ["日", "Su"],
+ "选择日期": ["選擇日期", "Choose a date"],
+ "有消息": ["有訊息", "Messages"],
+ "时间": ["時間", "Time"],
+ "时间，24 小时制": ["時間，24 小時制", "Time (24-hour)"],
+ "可输入 14:30 或 1430": ["可輸入 14:30 或 1430", "Enter 14:30 or 1430"],
+ "最早一条": ["最早一條", "Oldest"],
+ "最新一条": ["最新一條", "Latest"],
+ "跳转": ["跳轉", "Go"],
+ "关闭": ["關閉", "Close"],
+ "按消息日期查找": ["依訊息日期篩選", "Filter by Date"],
+ "取消日期筛选": ["取消日期篩選", "Cancel date filter"],
+ "日期范围": ["日期範圍", "Date range"],
+ "某一天": ["某一天", "One day"],
+ "一段时间": ["一段時間", "Date range"],
+ "结束日期": ["結束日期", "End date"],
+ "选最后 7 天": ["最近 7 天", "Last 7 days"],
+ "取消日期限制": ["取消日期限制", "Clear dates"],
+ "按日期筛选": ["按日期篩選", "Apply dates"],
+ "选择发言人": ["選擇發言者", "Choose Senders"],
+ "取消选择发言人": ["取消選擇發言者", "Cancel sender selection"],
+ "搜索发言人": ["搜尋發言者", "Find a sender"],
+ "清空勾选": ["清除勾選", "Clear selection"],
+ "取消": ["取消", "Cancel"],
+ "不限发言人": ["不限發言者", "All senders"],
+ "跳到第几页": ["跳到第幾頁", "Go to Page"],
+ "取消跳页": ["取消跳頁", "Cancel"],
+ "页码": ["頁碼", "Page"],
+ "查看全文": ["查看全文", "Read full message"],
+ "查看前后消息": ["查看前後訊息", "Show in Chat"],
+ "收起全文": ["收起全文", "Close full message"],
+ "查看图片": ["查看圖片", "View photo"],
+ "关闭图片": ["關閉圖片", "Close photo"],
+ "收起大图（空格或 Esc）": ["收起大圖（空白鍵或 Esc）", "Close photo (Space or Esc)"],
+ "聊天图片": ["聊天圖片", "Chat photo"],
+ "上一张": ["上一張", "Previous photo"],
+ "上一张（←）": ["上一張（←）", "Previous photo (←)"],
+ "下一张": ["下一張", "Next photo"],
+ "下一张（→）": ["下一張（→）", "Next photo (→)"],
+ "未命名聊天": ["未命名的聊天", "Untitled chat"],
+ "系统消息": ["系統訊息", "System messages"],
+ "群聊": ["群組", "Group"],
+ "个人": ["個人", "Contact"],
+ "公众号": ["公眾號", "Official account"],
+ "其他": ["其他", "Other"],
+ "、": ["、", ", "],
+ "请从完整的导出文件夹中打开网页。移动时请复制整个文件夹，保留里面的所有文件和子目录。": ["請從完整的匯出資料夾中開啟網頁。移動時請拷貝整個資料夾，保留裡面的所有檔案和子目錄。", "Open this page from the complete export folder. If moving it, copy the entire folder with all its files and subfolders."],
+ "请在「微信聊天导出」的「帮助」菜单中打开「导出的聊天在哪？」，点「检查复制后的文件」，选择整个导出文件夹。": ["請在「微信聊天匯出」的「說明」選單中開啟「在哪裡找匯出的聊天？」，按一下「檢查拷貝後的檔案」，選擇整個匯出資料夾。", "In WeChatExport, open Help, choose “Find exported chats”, then “Check Copied Files” and select the entire export folder."],
+ "导出范围": ["匯出範圍", "Included types"],
+ "仅含": ["僅含", "Only "],
+ "消息": ["訊息", "Message"],
+ "个数据库": ["個資料庫", "databases"],
+ "张聊天表": ["張聊天表", "chat tables"],
+ "份数据库日志": ["份資料庫日誌", "database logs"],
+ "来源可能不完整": ["來源可能不完整", "Backup may be incomplete"],
+ "未读入": ["未讀入", " not read"],
+ "正文未能读取": ["內容未能讀取", "Unreadable text"],
+ " 条": [" 條", " items"],
+ "媒体或附件未找到": ["媒體或附件找不到", "Missing media or attachments"],
+ "聊天信息异常": ["聊天資訊異常", "Invalid chat entries"],
+ " 项未显示": [" 項未顯示", " hidden"],
+ "账号 ": ["帳號 ", "Account "],
+ "同名聊天 ": ["同名聊天 ", "Chat "],
+ "年": ["年", "-"],
+ "月": ["月", "-"],
+ "日  ": ["日  ", "  "],
+ "昨天": ["昨天", "Yesterday"],
+ "方向未知": ["方向未知", "Unknown sender"],
+ "我": ["我", "Me"],
+ "查找联系人和群聊（": ["尋找聯絡人和群組（", "Find contacts and groups ("],
+ "搜索消息和文件名（": ["搜尋訊息和檔名（", "Search messages and file names ("],
+ "在当前聊天中搜索（": ["在目前聊天中搜尋（", "Search this chat ("],
+ "）": ["）", ")"],
+ "暂无消息": ["暫無訊息", "No messages"],
+ "在消息中搜索「": ["在訊息中搜尋「", "Search messages for “"],
+ "」": ["」", "”"],
+ "未找到聊天数据": ["找不到聊天資料", "Chat data not found"],
+ "没有同名联系人或群聊": ["沒有同名聯絡人或群組", "No matching contacts or groups"],
+ "暂无可显示的聊天": ["暫無可顯示的聊天", "No chats to display"],
+ "想找聊天内容？点上方的「在消息中搜索」。": ["想找聊天內容？按一下上方的「在訊息中搜尋」。", "Looking for a message? Click “Search messages” above."],
+ "请直接打开本地网页": ["請直接開啟本機網頁", "Open the local file directly"],
+ "找不到聊天文件夹": ["找不到聊天資料夾", "Chat folder missing"],
+ "无法读取消息分块": ["無法讀取消息分塊", "Couldn’t load this group of messages"],
+ "附件": ["附件", "Attachment"],
+ "未找到与这条消息匹配的文件": ["找不到與這則訊息相符的檔案", "No matching file for this message"],
+ "打开或保存附件": ["開啟或儲存附件", "Open or save attachment"],
+ "此格式不提供下载": ["此格式不提供下載", "Download unavailable for this format"],
+ "附件未导出": ["附件未匯出", "Attachment not exported"],
+ "未导出": ["未匯出", " not exported"],
+ "未勾选此类文件": ["未勾選這類檔案", "Excluded from export"],
+ "导出时未勾选": ["匯出時未勾選", "Excluded from export · "],
+ "备份中未找到可读取的文件": ["備份中找不到可讀取的檔案", "No readable file in the backup"],
+ "备份中没有可读取的": ["備份中沒有可讀取的", "No readable file in the backup for "],
+ "[表情]": ["[貼圖]", "[Sticker]"],
+ "这次导出未包含表情原图": ["這次匯出未包含貼圖原檔", "Original sticker not included"],
+ "缩略图": ["縮圖", "Thumbnail"],
+ "放大": ["放大", "Zoom in"],
+ "还原": ["還原", "Reset zoom"],
+ "图片无法显示，请检查导出文件夹": ["圖片無法顯示，請檢查匯出資料夾", "Can’t display this photo. Check the export folder."],
+ "← → 切换　空格或 Esc 收起": ["← → 切換　空白鍵或 Esc 收起", "← → to navigate · Space or Esc to close"],
+ "表情": ["貼圖", "Sticker"],
+ "预览": ["預覽", "Preview"],
+ "仅有": ["僅有", "Only "],
+ "保存": ["儲存", "Save "],
+ "保存表情": ["儲存表情", "Save sticker"],
+ "保存图片": ["儲存圖片", "Save photo"],
+ "没有可显示的图片": ["沒有可顯示的圖片", "No photo available"],
+ "另存原件": ["另存原檔", "Save original"],
+ "读取失败": ["讀取失敗", "Couldn’t read the file"],
+ "已经是第一张": ["已經是第一張", "First photo"],
+ "已经是最后一张": ["已經是最後一張", "Last photo"],
+ "无法读取图片": ["無法讀取圖片", "Can’t load photo"],
+ "正在读取…": ["正在讀取…", "Loading…"],
+ "查看": ["查看", "View "],
+ "查看大图": ["檢視大圖", "View photo"],
+ "无法显示": ["無法顯示", " unavailable"],
+ "保存图片文件": ["儲存圖片檔案", "Save photo file"],
+ "仅": ["僅", "Only "],
+ "本地表情不可用": ["本機表情不可用", "Local sticker unavailable"],
+ " · 查看大图": [" · 檢視大圖", " · View photo"],
+ "暂停语音": ["暫停語音", "Pause voice message"],
+ "播放语音": ["播放語音", "Play voice message"],
+ "语音无法播放，可尝试保存后打开": ["語音無法播放，可嘗試儲存後開啟", "Can’t play audio. Try saving it and opening it separately."],
+ "视频无法播放": ["影片無法播放", "Can’t play video"],
+ "保存视频": ["儲存影片", "Save video"],
+ "保存语音": ["儲存語音", "Save audio"],
+ "保存文件": ["儲存檔案", "Save file"],
+ "当天 ": ["當天 ", "On this day · "],
+ " 条消息": [" 則訊息", " messages"],
+ "当天没有消息": ["當天沒有訊息", "No messages on this day"],
+ "将定位到下一条消息。": ["將定位到下一則訊息。", "Jump to the next available message."],
+ "使用本地时间，留空跳到当天第一条。": ["使用本機時間，留空跳到當天第一條。", "Local time. Leave blank for the first message of the day."],
+ "部分日期的记录未能读取": ["部分日期的記錄未能讀取", "Couldn’t read messages for some dates"],
+ "正在读取消息日期…": ["正在讀取消息日期…", "Reading message dates…"],
+ "没有带时间的消息。": ["沒有帶時間的訊息。", "No dated messages."],
+ "消息范围  ": ["訊息範圍  ", "Messages from "],
+ "  至  ": ["  至  ", " to "],
+ "消息日期读取失败。请检查导出文件夹是否完整。": ["訊息日期讀取失敗。請檢查匯出資料夾是否完整。", "Couldn’t read the dates. Check that the export folder is complete."],
+ "请输入有效的本地时间，例如 14:30 或 1430。": ["請輸入有效的本機時間，例如 14:30 或 1430。", "Enter a valid local time, such as 14:30 or 1430."],
+ "正在定位…": ["正在定位…", "Finding message…"],
+ "已定位": ["已定位", "Message found"],
+ "此后没有消息，已到最后一条": ["此後沒有訊息，已到最後一條", "No later messages. Showing the last one."],
+ "当天没有消息，已到下一条": ["當天沒有訊息，已到下一條", "No messages that day. Showing the next one."],
+ "当天此后没有消息，已到下一条": ["當天此後沒有訊息，已到下一條", "No later messages that day. Showing the next one."],
+ "无法定位，请检查聊天记录文件是否完整。": ["無法定位，請檢查聊天記錄檔案是否完整。", "Couldn’t find that message. Check that the chat files are complete."],
+ "使用 24 小时制，可输入 14:30 或 1430。": ["使用 24 小時制，可輸入 14:30 或 1430。", "Use 24-hour time, such as 14:30 or 1430."],
+ "位置": ["位置", "Location"],
+ "分享或引用": ["分享或引用", "Share or reply"],
+ "[引用消息]": ["[引用訊息]", "[Quoted message]"],
+ "[系统通知]": ["[系統通知]", "[System notice]"],
+ "缩略图预览，已保留原件": ["縮圖預覽，已保留原檔", "Thumbnail shown. Original saved."],
+ "仅有缩略图": ["僅有縮圖", "Thumbnail only"],
+ "无法预览，已保留原件": ["無法預覽，已保留原檔", "Preview unavailable. Original saved."],
+ "正文未能读取 · 查看原因": ["內容未能讀取 · 查看原因", "Unreadable message · Why?"],
+ "这条消息需要微信 5 号字典。请在「微信聊天导出」的「帮助」菜单中选「微信消息字典」，确认字典可用后从原备份重新导出。已有网页不会自动更新。": ["這則訊息需要微信 5 號字典。請在「微信聊天匯出」的「說明」選單中選「微信訊息字典」，確認字典可用後從原備份重新匯出。已有網頁不會自動更新。", "This message needs WeChat dictionary No. 5. In WeChatExport, open Help and choose “WeChat Message Dictionary”. After checking the dictionary, export again from the backup. Existing pages won’t update automatically."],
+ "这份导出中没有这条消息的可读正文。请在「微信聊天导出」中打开原备份，点「帮助与检查」，检查消息能否读出。": ["這份匯出中沒有這則訊息的可讀內容。請在「微信聊天匯出」中開啟原備份，按一下「說明與檢查」，檢查訊息能否讀出。", "This export doesn’t include readable text for this message. Open the backup in WeChatExport and choose “Check message text” under “Help & Checks”."],
+ "原因": ["原因", "Reason"],
+ "时间未知": ["時間未知", "Unknown time"],
+ "群成员": ["群組成員", "Group members"],
+ "对方": ["對方", "Other person"],
+ "引用内容": ["引用內容", "Quoted message"],
+ "[引用]": ["[引用]", "[Reply]"],
+ "更早的": ["更早的", "earlier"],
+ "后续": ["後續", "later"],
+ "消息读取失败，点此重试": ["訊息讀取失敗，點此重試", "Couldn’t load messages. Click to retry."],
+ "返回聊天列表": ["返回聊天列表", "Back to Chats"],
+ "正在读取聊天记录…": ["正在讀取聊天記錄…", "Loading messages…"],
+ "消息文件缺失": ["訊息檔案缺失", "Message file missing"],
+ "该聊天没有消息": ["該聊天沒有訊息", "No messages in this chat"],
+ "这部分消息无法读取": ["這部分訊息無法讀取", "Can’t read these messages"],
+ "重试": ["重試", "Retry"],
+ "全部": ["全部", "All"],
+ "查看完整聊天": ["查看完整聊天", "View full chat"],
+ "不限消息类型，保留其他搜索条件": ["不限訊息類型，保留其他搜尋條件", "Show all types and keep other filters"],
+ " 至 ": [" 至 ", " to "],
+ "按一天或一段时间筛选": ["按一天或一段時間篩選", "Filter by day or range"],
+ " 位发言人": [" 位發言者", " senders"],
+ "按发言人筛选，可多选": ["按發言者篩選，可複選", "Filter by one or more senders"],
+ "请填完整日期。": ["請填完整日期。", "Enter both dates."],
+ "开始日期不能晚于结束日期。": ["開始日期不能晚於結束日期。", "The start date can’t be after the end date."],
+ "按当前设备的本地日期查找。": ["按目前設備的本機日期尋找。", "Uses your device’s local date."],
+ "包含开始和结束当天，按当前设备的本地日期查找。": ["包含開始和結束當天，按目前設備的本機日期尋找。", "Both dates are included in your device’s local time."],
+ "开始日期": ["開始日期", "Start date"],
+ "选最后 7 天（截至 ": ["最近 7 天（截至 ", "Last 7 days (through "],
+ "从最后一条消息往前数 7 天，点「按日期筛选」后生效": ["從最後一則訊息往前數 7 天，按一下「按日期篩選」後生效", "Select seven days up to the latest message. Click Apply dates to confirm."],
+ "系统": ["系統", "System"],
+ "未识别的发言人": ["未辨識的發言者", "Unidentified sender"],
+ "只看选中的 ": ["只看選取的 ", "Show "],
+ " 人": [" 人", " people"],
+ "没有匹配的发言人": ["沒有符合的發言者", "No matching senders"],
+ "显示更多发言人": ["顯示更多發言者", "Show more senders"],
+ "选择群成员": ["選擇群組成員", "Choose Group Members"],
+ "正在整理发言人…": ["正在整理發言者…", "Loading senders…"],
+ " · 同名 ": [" · 同名 ", " · #"],
+ "部分消息读取失败，名单可能不全。": ["部分訊息讀取失敗，名單可能不全。", "Some messages couldn’t be read. The list may be incomplete."],
+ "这份导出按显示名筛选，同名成员可能合并。": ["這份匯出按顯示名篩選，同名成員可能合併。", "This export only has display names. People with identical names may be grouped together."],
+ "只列出发过消息的人，可多选。不勾选时显示所有人的消息。": ["只列出發過訊息的人，可複選。不勾選時顯示所有人的訊息。", "Select one or more people who sent messages. Leave all unchecked to show everyone."],
+ "在当前聊天中查找": ["在目前聊天中尋找", "Search this chat"],
+ "搜索所有已导出的聊天": ["搜尋所有已匯出的聊天", "Search all exported chats"],
+ "查找消息或文件名": ["尋找訊息或檔名", "Find messages or files"],
+ "输入关键词，或直接点上方的图片、语音、文件等分类。多个词用空格分开，会查找同时包含这些词的消息。": ["輸入關鍵字，或直接按一下上方的圖片、語音、檔案等分類。多個字詞用空白鍵分開，會尋找同時包含這些字詞的訊息。", "Enter keywords or choose a category above. Separate words with spaces to find messages that include every word."],
+ "返回图片列表": ["返回圖片列表", "Back to Photos"],
+ "返回表情包": ["返回貼圖", "Back to Stickers"],
+ "返回搜索结果": ["返回搜尋結果", "Back to Results"],
+ "搜索中 ": ["搜尋中 ", "Searching "],
+ "已停止 · ": ["已停止 · ", "Stopped · "],
+ " 个消息文件读取失败": [" 個訊息檔案讀取失敗", " message files failed to load"],
+ "与导出统计不符": ["與匯出統計不符", "Export count mismatch"],
+ " 条结果": [" 條結果", " results"],
+ " · 导出时没有勾选": [" · 匯出時沒有勾選", " · "],
+ "，请勾选后重新导出。": ["，請勾選後重新匯出。", " were excluded. Select them and export again."],
+ "] 正文读不出": ["] 內容讀不出", "] Unreadable"],
+ "点「重新搜索」可再次查找。": ["按一下「重新搜尋」可再次尋找。", "Click “Search again” to retry."],
+ "未能定位到导出时标记的消息。": ["未能定位到匯出時標記的訊息。", "Couldn’t locate the messages flagged during export. "],
+ "没有找到带此标记的消息。": ["沒有找到帶此標記的訊息。", "No messages with this flag."],
+ "关键词只匹配消息文字，不识别图片里的字。试试只清除关键词。": ["關鍵字只會搜尋訊息文字，不辨識圖片裡的字。試試只清除關鍵字。", "Keywords match message text, not text inside photos. Try clearing just the keywords."],
+ "这次只导出了": ["這次只匯出了", "This export includes only "],
+ "消息。": ["訊息。", "."],
+ "试试更短的关键词，或放宽日期、发言人和消息类型。": ["試試更短的關鍵字，或放寬日期、發言者和訊息類型。", "Try fewer keywords or broaden the date, sender or type filters."],
+ "，": ["，", ", "],
+ "，查看大图": ["，檢視大圖", ", view photo"],
+ "缩略图预览": ["縮圖預覽", "Preview"],
+ "仅缩略图": ["僅縮圖", "Thumbnail only"],
+ "未包含表情原图": ["未包含貼圖原檔", "Original sticker unavailable"],
+ "图片未导出": ["圖片未匯出", "Photo not exported"],
+ "查看原消息": ["查看原始訊息", "Show original"],
+ "正在读取本页消息…": ["正在讀取本頁訊息…", "Loading this page…"],
+ "已停止搜索": ["已停止搜尋", "Search stopped"],
+ "部分消息未能搜索": ["部分訊息未能搜尋", "Some messages couldn’t be searched"],
+ "没有找到相关消息": ["沒有找到相關訊息", "No matching messages"],
+ "清除筛选": ["清除篩選", "Clear filters"],
+ "只清除关键词": ["只清除關鍵字", "Clear keywords"],
+ "共 ": ["共 ", "of "],
+ " 页": [" 頁", " pages"],
+ "请输入 1–": ["請輸入 1–", "Enter a number from 1 to "],
+ "准备搜索…": ["準備搜尋…", "Preparing search…"],
+ "请把搜索内容缩短到 24 个词以内。": ["請把搜尋內容縮短到 24 個字詞以內。", "Limit your search to 24 words."],
+ "查看 ": ["查看 ", "View "],
+ "缺少媒体或附件的消息": ["缺少媒體或附件的訊息", " messages missing media or files"],
+ "正文读不出的消息": ["內容讀不出的訊息", " messages with unreadable text"],
+ "类型": ["類型", "Type"],
+ "聊天对象": ["聊天對象", "WeChat ID"],
+ "其他名称": ["其他名稱", "Other names"],
+ "所属账号": ["所屬帳號", "Account"],
+ "所在文件夹": ["所在資料夾", "Folder"],
+ "消息数": ["訊息數", "Messages"],
+ "最新消息": ["最新訊息", "Last message"],
+ "这份备份中没有足够的信息来识别聊天对象，请结合内容确认。\n": ["這份備份中沒有足夠的資訊來辨識聊天對象，請結合內容確認。\n", "Contact details are missing from the backup. Check the messages to identify the sender.\n"],
+ "这里只显示导出的消息。时间按当前设备的时区显示。": ["這裡只顯示匯出的訊息。時間按目前設備的時區顯示。", "Only exported messages are shown. Times use your device’s time zone."],
+ "没有可读取的聊天": ["沒有可讀取的聊天", "No readable chats"],
+ "聊天数": ["聊天數", "Chats"],
+ "导出时间": ["匯出時間", "Exported"],
+ "部分来源未读入，请保留原备份并核对。": ["部分來源未讀入，請保留原備份並核對。", "Some backup data wasn’t read. Keep the original backup and check the source."],
+ "点消息下的「查看原因」了解正文为何无法读取。": ["點訊息下的「查看原因」瞭解內容為何無法讀取。", "Click “Why?” below a message to see why its text is unavailable."],
+ "缺失统计包括只剩封面的视频，不含表情包、未勾选的类型或已保存原件的消息。": ["缺失統計包括只剩封面的影片，不含貼圖、未勾選的類型或已儲存原檔的訊息。", "Missing items include videos with only a cover. Stickers, excluded media and files saved in their original format are counted separately."],
+ "点「搜消息」跨聊天查找。打开聊天后，可直接点「图片」看相册，或点「搜当前聊天」组合关键词、日期、发言人和类型。多个词用空格分开。": ["按一下「搜訊息」跨聊天尋找。開啟聊天後，可直接按一下「圖片」看相冊，或按一下「搜目前聊天」組合關鍵字、日期、發言者和類型。多個字詞用空白鍵分開。", "Use Search to find messages across chats. Open a chat and choose Photos to browse images, or Search Chat to combine dates, senders, types and keywords. Multiple words must all match."],
+ "点「查看前后消息」回到原聊天。看大图时用左右键切换，空格或 Esc 收起。只显示导出时保留的消息和媒体。": ["按一下「查看前後訊息」回到原聊天。看大圖時用左右鍵切換，空白鍵或 Esc 收起。只顯示匯出時保留的訊息和媒體。", "Choose “Show in Chat” for context. In the photo viewer use the arrow keys to navigate and Space or Esc to close. Only exported content is available."],
+ "K 查找聊天，": ["K 尋找聊天，", "K to find chats, "],
+ "F 搜全部消息，": ["F 搜全部訊息，", "F to search all messages, "],
+ " 搜当前聊天。": [" 搜目前聊天。", " to search this chat."],
+ "只想带走一个聊天？在聊天详情中查看文件夹名，复制对应的整个子文件夹即可。请保留原文件夹名称，方便总网页找到它。": ["只想帶走一個聊天？在聊天詳情中查看資料夾名，拷貝對應的整個子資料夾即可。請保留原資料夾名稱，方便總網頁找到它。", "Taking just one chat? Check its folder name in Chat Details and copy that entire folder. Keep its original name so the overview can still find it."],
+ "聊天和附件均为明文。只打开可信附件。换设备时请复制整个导出文件夹。": ["聊天和附件均為明文。只開啟可信附件。換設備時請拷貝整個匯出資料夾。", "Chats and attachments are unencrypted. Open only trusted files. When moving an export, copy the entire folder."],
+ "关于这次导出": ["關於這次匯出", "About This Export"],
+ "等 ": ["等 ", " · "],
+ " 项提示": [" 項提示", " notes"],
+ "语言": ["語言", "Language"],
+ "跟随系统": ["跟隨系統", "System Default"],
+ "界面语言": ["介面語言", "Interface Language"],
+ "{0} 条消息": ["{0} 則訊息", "{0} {0|message|messages}"],
+ "未识别的聊天 {0}": ["未辨識的聊天 {0}", "Unknown chat {0}"],
+ "需要 Zstd 字典（编号 {0}）": ["需要 Zstd 字典（編號 {0}）", "Zstandard dictionary No. {0} needed"],
+ "备份中未找到表情原图": ["備份中找不到貼圖原檔", "Original sticker not found in backup"],
+ "备份中只找到视频封面": ["備份中只找到影片封面", "Only the video cover is in the backup"],
+ "格式暂不支持，已保留原件": ["格式暫不支援，已保留原檔", "Unsupported format. Original file kept."],
+ "消息解压后超过大小限制": ["訊息解壓後超過大小限制", "Decompressed message too large"],
+ "Zstd 解压失败": ["Zstd 解壓失敗", "Zstandard decompression failed"],
+ "未识别的二进制内容": ["未辨識的二進制內容", "Unrecognized binary content"],
+ "正文含二进制分隔符": ["內容含二進制分隔符", "Text contains binary separators"],
+ "解码后没有正文": ["解碼後沒有內容", "No text after decoding"],
+ "应用内的消息解压组件不可用": ["App 內的訊息解壓元件不可用", "Built-in decompressor unavailable"],
+ "缺少本机 Zstd 解码库": ["缺少本機 Zstd 解碼庫", "Local Zstandard library missing"],
+ "视频封面": ["影片封面", "Video cover"],
+ "未找到文件": ["找不到檔案", "File not found"],
+ "未找到对应文件": ["找不到對應檔案", "No matching file"],
+ "只选择了数据库，未读取表情原图": ["只選擇了資料庫，未讀取貼圖原檔", "Sticker originals are unavailable in a standalone database"],
+ "只选择了数据库，未读取媒体文件": ["只選擇了資料庫，未讀取媒體檔案", "Media are unavailable in a standalone database"],
+ "消息编号重复，无法确定对应文件": ["訊息編號重複，無法確定對應檔案", "Duplicate message ID. Cannot identify the file."],
+ "有 {0} 条消息": ["有 {0} 則訊息", "{0} {0|message|messages}"],
+ "{0} 条结果": ["{0} 條結果", "{0} {0|result|results}"],
+ "只看选中的 {0} 人": ["只看選取的 {0} 人", "Show {0} {0|sender|senders}"],
+ "共 {0} 页": ["共 {0} 頁", "{0} {0|page|pages}"],
+ "原件未导出": ["原檔未匯出", "Original not exported"],
+ "仅视频封面": ["僅影片封面", "Cover only"],
+ "仅有视频封面": ["僅有影片封面", "Cover only"],
+ "视频封面预览": ["影片封面預覽", "Cover preview"],
+ "这次只导出了{0}消息。": ["這次只匯出了{0}訊息。", "This export includes only {0}."],
+ "仅含{0}消息": ["僅含{0}訊息", "Only {0}"],
+ "导出时未勾选{0}": ["匯出時未勾選{0}", "{0} excluded from export"],
+ "备份中没有可读取的{0}": ["備份中沒有可讀取的{0}", "No readable {0} in the backup"],
+ " 当天": [" 當天", " Today"],
+ "当天 {0} 条消息": ["當天 {0} 則訊息", "{0} {0|message|messages} that day"],
+ "（": ["（", " ("],
+ "：": ["：", ": "],
+ "{0} 个消息文件读取失败": ["{0} 個訊息檔案讀取失敗", "{0} message {0|file|files} failed to load"],
+ "时区": ["時區", "Time zone"],
+ " · 导出时没有勾选{0}，请勾选后重新导出。": [" · 匯出時沒有勾選{0}，請勾選後重新匯出。", " · {0} excluded. Select this type and export again."],
+ "未读到{0}": ["未讀到{0}", "Could not read {0}"],
+ "没有找到与这条消息匹配的文件": ["沒有找到與這則訊息相符的檔案", "No matching file for this message"],
+ "{0} 份数据库日志": ["{0} 份資料庫日誌", "{0} database {0|log|logs}"],
+ "{0} 张聊天表": ["{0} 張聊天表", "{0} chat {0|table|tables}"],
+ "{0} 个数据库": ["{0} 個資料庫", "{0} {0|database|databases}"],
+ "{0} 位发言人": ["{0} 位發言者", "{0} {0|sender|senders}"],
+ "位发言人": ["位發言者", "senders"],
+ "星期一": ["星期一", "Mon"],
+ "星期二": ["星期二", "Tue"],
+ "星期三": ["星期三", "Wed"],
+ "星期四": ["星期四", "Thu"],
+ "星期五": ["星期五", "Fri"],
+ "星期六": ["星期六", "Sat"],
+ "星期日": ["星期日", "Sun"],
+ "[图片]": ["[圖片]", "[Photo]"],
+ "[语音]": ["[語音]", "[Voice message]"],
+ "[视频]": ["[影片]", "[Video]"],
+ "[文件]": ["[檔案]", "[File]"],
+ "[链接]": ["[連結]", "[Link]"],
+ "[转账]": ["[轉帳]", "[Transfer]"],
+ "[红包]": ["[紅包]", "[Red packet]"],
+ "[小程序]": ["[小程式]", "[Mini Program]"],
+ "[分享]": ["[分享]", "[Shared item]"],
+ "[系统消息]": ["[系統訊息]", "[System message]"],
+ "[位置]": ["[位置]", "[Location]"],
+ "[聊天记录]": ["[聊天記錄]", "[Chat history]"],
+ "[名片]": ["[名片]", "[Contact card]"],
+ "[音视频通话]": ["[語音或視訊通話]", "[Voice or video call]"],
+ "[短视频]": ["[短影片]", "[Short video]"],
+ "[语音通话]": ["[語音通話]", "[Voice call]"],
+ "[群通话]": ["[群通話]", "[Group call]"],
+ "[好友验证]": ["[好友驗證]", "[Friend request]"],
+ "[联系人]": ["[聯絡人]", "[Contact]"],
+ "[状态通知]": ["[狀態通知]", "[Status notification]"],
+ "[分享或文件]": ["[分享或檔案]", "[Shared item or file]"],
+ "[空文本]": ["[空文字]", "[Empty text]"],
+ "[系统]": ["[系統]", "[System]"],
+ "[消息]": ["[訊息]", "[Message]"],
+ "[文件附件]": ["[檔案附件]", "[Attachment]"],
+ "[语音消息]": ["[語音訊息]", "[Voice message]"]
+};
+const languageOptions=['system','zh-Hans','zh-Hant','en'];
+const languagePreference='WeChatExport.readerLanguage';
+function automaticLanguage(){
+ const nav=window.navigator;
+ if(!nav)return 'zh-Hans';
+ for(const value of [window.WXPreviewLanguage,...(nav.languages||[]),nav.language]){
+  if(!value)continue;
+  const parts=String(value).toLowerCase().split(/[-_]/);
+  if(parts[0]==='en')return 'en';
+  if(parts[0]!=='zh'&&parts[0]!=='yue')continue;
+  if(parts.includes('hans'))return 'zh-Hans';
+  return parts.some(p=>['hant','tw','hk','mo','yue'].includes(p))?'zh-Hant':'zh-Hans'
+ }
+ return 'en'
+}
+let preference='system';
+try{
+ const saved=window.localStorage?.getItem(languagePreference);
+ if(languageOptions.includes(saved))preference=saved
+}catch{} // Storage may be disabled for file URLs.
+let language=preference==='system'?automaticLanguage():preference;
+function tr(key,...values){
+ const pair=Object.prototype.hasOwnProperty.call(translations,key)&&translations[key];
+ const format=!pair||language==='zh-Hans'?key:pair[language==='en'?1:0];
+ if(!values.length)return format;
+ return format.replace(/\{(\d+)(?:\|([^|{}]*)\|([^|{}]*))?\}/g,(_,i,one,many)=>
+  one===undefined?String(values[i]):String(values[i])==='1'?one:many)
+}
+const shellLabels=[],languageControls=[];
+if(document.body){
+ for(const node of document.body.querySelectorAll('button,nav,aside,section,label,input,span,p,option,optgroup,select,h1,h2,div,strong,dialog,main,img')){
+  for(const attr of ['aria-label','title','placeholder','label','alt']){
+   const value=node.getAttribute(attr);
+   if(value&&Object.prototype.hasOwnProperty.call(translations,value))
+    shellLabels.push(()=>node.setAttribute(attr,tr(value)))
+  }
+  for(const text of node.childNodes){
+   if(text.nodeType!==3)continue;
+   const original=text.data,key=original.trim();
+   if(key&&Object.prototype.hasOwnProperty.call(translations,key))
+    shellLabels.push(()=>{if(text.isConnected)text.data=original.replace(key,()=>tr(key))})
+  }
+ }
+ for(const select of document.querySelectorAll('.readerLanguage select')){
+  languageControls.push(select);
+  select.onchange=()=>setLanguage(select.value)
+ }
+}
+function localizeShell(){
+ if(!document.documentElement)return;
+ document.documentElement.lang=language;
+ document.title=tr('微信聊天导出 · 离线阅读');
+ for(const apply of shellLabels)apply();
+ for(const control of languageControls){
+  control.value=preference;
+  const code=control.parentElement.querySelector('span');
+  if(code)code.textContent=language==='en'?'EN':language==='zh-Hant'?'繁中':'简中'
+ }
+}
+localizeShell();
+function statusLabel(reason){
+ const dict=/^需要 Zstd 字典（编号 (\d+)）$/.exec(reason);
+ return dict?tr('需要 Zstd 字典（编号 {0}）',dict[1]):tr(reason)
+}
+function itemCount(n){return language==='en'?fmt(n):fmt(n)+tr(' 条')}
+function messageCount(n){return tr('{0} 条消息',fmt(n))}
+
+const $=id=>document.getElementById(id), txt=v=>typeof v==='string'?v:typeof v==='number'?String(v):'', number=n=>Math.max(0,Number(n)||0), fmt=n=>number(n).toLocaleString(language);
+function el(tag,cls='',v=''){const node=document.createElement(tag);if(cls)node.className=cls;if(v!=='')node.textContent=txt(v);return node}
+function svg(name){const ns='http://www.w3.org/2000/svg',s=document.createElementNS(ns,'svg'),u=document.createElementNS(ns,'use');u.setAttribute('href','#i-'+name);s.setAttribute('aria-hidden','true');s.append(u);return s}
+function blank(box,title='',desc='',icon='chat'){box.replaceChildren(svg(icon),el('strong','',title));if(desc)box.append(el('p','',desc));box.hidden=false}
+function empty(box,...args){const node=el('div','blank');blank(node,...args);box.replaceChildren(node)}
+// Only non-text message types can have a generated caption. Keep typed
+// bracketed text and attachment names literal, including in chat previews.
+function caption(value,kind){
+ if(!kind||kind==='text'||kind==='file'||kind==='system'||value[0]!=='[')return value;
+ return value.replace(/^\[[^\]\n]{1,14}\]/,match=>tr(match))
+}
+function entryName(c){return c.autoName===true?tr('未识别的聊天 {0}',txt(c.user).slice(0,10)):txt(c.name)||txt(c.user)||tr('未命名聊天')}
+const index=window.WXIndex||{},single=index.layout==='single',batch=index.layout==='batch';
+const separate=single||batch,dataFolder=separate?'归档资料（请保留）':'data';
+const folders=new Set();
+function validFolders(chats){
+ const used=new Set();
+ for(const chat of chats){
+  const name=chat?.folder;
+  if(typeof name!=='string'||!/^([^./\\:*?"<>|#%\x00-\x1f\x7f\s][^/\\:*?"<>|#%\x00-\x1f\x7f]*) · (?:群聊|单聊|公众号|聊天)(?:（[0-9]+）)?$/.test(name))return false;
+  const key=name.normalize('NFKC').toLowerCase();
+  if(used.has(key))return false;
+  used.add(key);folders.add(name)
+ }
+ return true
+}
+// Data in a child archive is always relative to that child, even if copied
+// out on its own. Only the overview adds a checked, single-component prefix.
+function inFolder(item,folder){
+ if(!batch)return item;
+ const copy={...item};
+ for(const key of ['src','raw','poster','avatar','selfAvatar']){
+  if(key in item)copy[key]=typeof item[key]==='string'&&item[key]?folder+'/'+item[key]:''
+ }
+ return copy
+}
+const ok=location.protocol==='file:'&&index.version===2&&Array.isArray(index.chats)
+ &&(index.layout===undefined||single&&index.integrityVersion===1&&index.chats.length===1
+    ||batch&&index.integrityVersion===2&&validFolders(index.chats));
+const knownIDs=new Set(),ambiguousIDs=new Set();
+if(ok)for(const c of index.chats){
+ if(!c||typeof c.id!=='string')continue;
+ if(knownIDs.has(c.id))ambiguousIDs.add(c.id);
+ knownIDs.add(c.id)
+}
+const chats=ok?index.chats.filter(c=>c&&typeof c.id==='string'&&!ambiguousIDs.has(c.id)
+ &&/^(?:[a-f0-9]{12}(?:[._-][a-f0-9]{32})?|[a-f0-9]{32})$/i.test(c.id)
+ &&Number.isSafeInteger(c.chunks)&&c.chunks>0&&(!index.integrityVersion||
+   Number.isSafeInteger(c.count)&&c.count>0&&Math.ceil(c.count/600)===c.chunks)).map(c=>inFolder(c,c.folder)):[];
+let labels,kinds,kindName,indexHelp,verifyHelp,notes,sourceGaps;
+const accounts=new Map(),shortNames=new Map(),byName=new Map(),identities=new Map();
+const aliases=c=>(Array.isArray(c.aliases)?c.aliases.map(txt):[txt(c.aliases)]).filter(Boolean).join(tr('、'));
+const filters=Array.isArray(index.mediaFilter)?index.mediaFilter.filter(k=>['image','audio','video','file','sticker'].includes(k)):[];
+function localizeIndex(){
+ accounts.clear();shortNames.clear();byName.clear();identities.clear();
+ labels={image:tr('图片'),audio:tr('语音'),video:tr('视频'),file:tr('文件'),sticker:tr('表情包'),other:tr('其他消息'),system:tr('系统消息'),text:tr('文字')};
+kinds={group:tr('群聊'),person:tr('个人'),official:tr('公众号'),unknown:tr('其他')};
+indexHelp=tr('请从完整的导出文件夹中打开网页。移动时请复制整个文件夹，保留里面的所有文件和子目录。');
+verifyHelp=tr('请在「微信聊天导出」的「帮助」菜单中打开「导出的聊天在哪？」，点「检查复制后的文件」，选择整个导出文件夹。');
+notes=[];
+if(filters.length)notes.push([tr('导出范围'),tr('仅含{0}消息',filters.map(k=>labels[k]).join(tr('、')))]);
+sourceGaps=[['databases','{0} 个数据库'],['tables','{0} 张聊天表'],['wal','{0} 份数据库日志']]
+ .filter(([key])=>number(index.sourceIssues?.[key])).map(([key,label])=>tr(label,fmt(index.sourceIssues[key])));
+if(sourceGaps.length)notes.push([tr('来源可能不完整'),sourceGaps.join(tr('、'))+tr('未读入')]);
+if(number(index.unreadable))notes.push([tr('正文未能读取'),itemCount(index.unreadable),'unreadable']);
+if(number(index.missing))notes.push([tr('媒体或附件未找到'),itemCount(index.missing),'missing']);
+if(ok&&index.chats.length!==chats.length)notes.push([tr('聊天信息异常'),fmt(index.chats.length-chats.length)+tr(' 项未显示')]);
+// Only collapse generated account names when the short label stays unique.
+// An actual account name can itself be "账号 1" or have a matching suffix.
+for(const c of chats){
+ const raw=txt(c.account);
+ if(raw&&!accounts.has(raw)){
+  const generated=/^账户 ([1-9]\d*) · ([a-f0-9]{6})$/.exec(raw);
+  const label=c.autoAccount!==false&&generated&&c.id.startsWith(generated[2])?tr('账号 ')+generated[1]:raw;
+  accounts.set(raw,label);shortNames.set(label,(shortNames.get(label)||0)+1)
+ }
+ const name=entryName(c);
+ if(!byName.has(name))byName.set(name,[]);
+ byName.get(name).push(c)
+}
+for(const group of byName.values())if(group.length>1){
+ const counts=new Map();
+ for(const c of group)counts.set(c.account,(counts.get(c.account)||0)+1);
+ group.forEach((c,i)=>{
+  const account=accountLabel(c);
+  const order=!account||counts.get(c.account)>1?tr('同名聊天 ')+(i+1):'';
+  identities.set(c,[order,account].filter(Boolean).join(' · '))
+ })
+}
+kindName={...labels,'':tr('全部'),link:tr('链接'),quote:tr('引用'),applet:tr('小程序'),payment:tr('转账与红包'),missing:tr('媒体缺失'),unreadable:tr('正文读不出')};
+}
+function accountLabel(c){
+ const raw=txt(c.account),label=accounts.get(raw);
+ return shortNames.get(label)===1?label:raw
+}
+localizeIndex();
+function identity(c,node){
+ const detail=identities.get(c);
+ if(detail)node.append(el('span','identity one',detail))
+}
+const titleTime=t=>t>0&&t<32503680000?new Date(Number(t)*1000):null;
+const pad=v=>String(v).padStart(2,'0'), hm=d=>pad(d.getHours())+':'+pad(d.getMinutes());
+function stamp(t,long=false){
+ const d=titleTime(t);if(!d)return '';
+ const now=new Date(),day=x=>Date.UTC(x.getFullYear(),x.getMonth(),x.getDate()),diff=(day(now)-day(d))/86400000;
+ if(diff===0)return hm(d);
+ const same=d.getFullYear()===now.getFullYear();
+ if(long&&language==='en')return d.toLocaleDateString('en',{month:'short',day:'numeric',...(!same?{year:'numeric'}:{})})+'  '+hm(d);
+ if(long)return (same?'':d.getFullYear()+'年')+(d.getMonth()+1)+'月'+d.getDate()+'日  '+hm(d);
+ if(diff===1)return tr('昨天');
+ if(diff>1&&diff<7)return tr('星期'+'日一二三四五六'[d.getDay()]);
+ return (same?'':d.getFullYear()+'/')+(d.getMonth()+1)+'/'+d.getDate()
+}
+const palette=[['#aacac3','#25565a'],['#b0c6e8','#314972'],['#e4bdac','#754635'],['#bad6ee','#305c77'],['#d8c2e8','#644679'],['#eccf97','#79542b'],['#dcadb8','#763e56'],['#b7d4a4','#38582f']];
+const avatarExt=separate?/^归档资料（请保留）\/头像\/[a-f0-9]{32}\.(?:jpg|png|gif|webp)$/:/^media\/avatars\/[a-f0-9]{32}\.(?:jpg|png|gif|webp)$/;
+const stickerExt=separate?/^聊天文件\/表情包\/[^/]+ · 表情包 · [0-9]{6,}\.(?:jpg|png|gif|webp)$/:/^media\/stickers\/[a-f0-9]{32}\.(?:jpg|png|gif|webp)$/;
+function portrait(m,chat){
+ if(m.k==='system'||m.who==='方向未知')return '';
+ return local(m.avatar,avatarExt)||local(m.me?chat.selfAvatar:chat.kind==='group'||chat.kind==='unknown'?'':chat.avatar,avatarExt)
+}
+function avatar(name,group=false,mine=false,src=''){
+ let h=0;name=txt(name).trim()||'?';for(const ch of name.slice(0,40))h=(h*31+ch.codePointAt(0))>>>0;
+ const a=el('span','avatar'+(group?' mosaic':''));a.setAttribute('aria-hidden','true');
+ function tint(node,pair){node.style.setProperty('--tint',pair[0]);node.style.setProperty('--fg',pair[1])}
+ if(group)for(let j=0;j<4;j++){const x=el('i');tint(x,palette[(h+3*j)%8]);a.append(x)}
+ else {tint(a,mine?['#93d8b1','#206747']:palette[h%8]);a.textContent=mine?tr('我'):Array.from(name.slice(0,4))[0].toUpperCase()}
+ const path=local(src,avatarExt);
+ if(path){
+  const img=el('img');img.alt='';img.loading='lazy';img.decoding='async';img.draggable=false;
+  img.onload=()=>img.classList.add('ready');img.onerror=()=>img.remove();a.append(img);img.src=path
+ }
+ return a
+}
+// 用系统字形近似表示常用表情。原始方括号名称仍是可选中、可复制和可搜索的文本。
+const faceNames=new Map(),faceKey=name=>name.toLowerCase().replace(/[\x20_-]/g,'');
+for(const [glyph,names] of [
+ ['🙂','微笑 Smile'],['😖','撇嘴 Grimace'],['😍','色 Drool HeartEyes'],['😳','发呆 發呆 發愣 Scowl Dazed'],
+ ['😎','得意 Proud CoolGuy'],['🥲','流泪 流淚 流涙 Sob Tear'],['☺️','害羞 Shy'],['🤐','闭嘴 閉嘴 Silent Shutup'],
+ ['😴','睡 睡觉 睡覺 Sleep'],['😭','大哭 Cry Bawl'],['😅','尴尬 尷尬 Awkward'],['😡','发怒 發怒 Angry'],
+ ['😜','调皮 調皮 Tongue Mischievous'],['😁','呲牙 齜牙 龇牙 Grin'],['😮','惊讶 驚訝 Surprise Surprised'],
+ ['🙁','难过 難過 Frown Sad'],['😎','酷 Cool'],['😓','囧 冷汗 Blush'],['😱','抓狂 狂躁 Scream'],
+ ['🤮','吐 Vomit Puke'],['🤭','偷笑 Chuckle'],['😊','愉快 可爱 可愛 Joyful'],['🙄','白眼 Slight RollEyes'],
+ ['😒','傲慢 Smug'],['😋','饥饿 飢餓 Hungry'],['😪','困 睏 Drowsy'],['😨','惊恐 驚恐 Panic'],
+ ['😰','流汗 Sweat'],['😆','憨笑 Laugh'],['😌','悠闲 悠閒 休闲 休閒 Commando Leisure'],
+ ['💪','奋斗 奮鬥 Strive Determined'],['🤬','咒骂 咒罵 Scold Curse'],['❓','疑问 疑問 Question Puzzled Shocked'],
+ ['🤫','嘘 噓 Shhh Shush'],['😵','晕 暈 Dizzy'],['😫','疯了 瘋了 Crazy'],['😔','衰 衰弱 Tormented Toasted'],
+ ['💀','骷髅 骷髏 Skull'],['🔨','敲打 Hammer'],['👋','再见 再見 Wave Bye'],['😅','擦汗 Speechless WipeSweat'],
+ ['👃','抠鼻 摳鼻 挖鼻 NosePick NosePicking'],['👏','鼓掌 Clap Applause'],['😳','糗大了 Shame'],
+ ['😏','坏笑 壞笑 Trick'],['🙃','左哼哼 BahL Bah!L'],['😤','右哼哼 BahR Bah!R'],['🥱','哈欠 Yawn'],
+ ['🤷','鄙视 鄙視 Lookdown PoohPooh'],['🥺','委屈 Wronged Pout'],['😢','快哭了 Puling Shrunken'],['😈','阴险 陰險 Sly'],
+ ['😘','亲亲 親親 親吻 Kiss'],['🥺','可怜 可憐 Whimper'],['😷','生病 口罩 Sick Mask'],['😄','呲牙笑 HappySmile'],
+ ['😂','捂脸哭 破涕为笑 破涕為笑 破涕為咲 TearsOfJoy Joy Lol'],['😬','尬笑 Grimacing'],['😳','脸红 臉紅 Flushed'],
+ ['😱','恐惧 恐懼 Terror Horrified'],['😞','失望 LetDown Disapointed Disappointed'],['😑','无语 無語 無奈 Duh SpeechlessFace'],
+ ['😏','嘿哈 Hey HeyHey'],['🤦','捂脸 捂臉 掩面 Facepalm'],['🤷','摊手 攤手 Shrug'],['😆','奸笑 Smirk SmirkFace'],
+ ['🤓','机智 機智 Smart Clever'],['🙁','皱眉 皺眉 Concerned'],['😵','耶哈 YeahHa'],['✌️','耶 Yeah! Yeah'],
+ ['😮','哇 Wow'],['🤫','嘘嘘 Shh'],['🥳','庆祝 慶祝 Party PartyPopper Celebrate'],['👀','让我看看 讓我看看 LetMeSee'],
+ ['🤔','思考 Thinking Hmm'],['😶','Emm 嗯嗯'],['🙄','翻白眼 FaceWithRollingEyes Boring'],['😯','社会社会 社會社會 Respect'],
+ ['🫣','没眼看 沒眼看'],['😅','苦涩 苦澀 苦笑 Hurt Bitter'],['😮‍💨','叹气 嘆氣 歎氣 Sigh'],
+ ['😤','让我静静 讓我靜靜'],['🫠','裂开 裂開 Broken'],['✊','加油 加油加油 Fighting GoGoGo GoForIt'],
+ ['🍉','吃瓜 Onlooker Melon'],['🐶','旺柴 旺财 旺財 狗头 狗頭 Doge'],['😏','斜眼笑 斜眼 SmirkSide'],
+ ['😮','天啊 我的天 OMG OhMyGod'],['🥰','亲亲脸 親親臉 HugFace'],['😬','皱脸 皺臉 GrimaceFace'],['😠','打脸 打臉 FaceSlap Slap'],
+ ['😩','捂眼 SeeNoEvil'],['😴','打盹 Doze'],['🤩','666 Awesome'],['🥵','热 熱 Hot'],['🫡','敬礼 敬禮 Salute'],
+ ['❤️','爱心 愛心 心 Heart Love'],['💔','心碎 HeartBreak BrokenHeart'],['🌹','玫瑰 Rose'],['🥀','凋谢 凋謝 Wilt Wilted'],
+ ['🌷','花 Flower'],['🤗','拥抱 擁抱 抱抱 Hug'],['💋','嘴唇 红唇 紅唇 Lips KissMark'],['🤲','爱心双手 愛心雙手'],
+ ['👍','强 強 赞 讚 点赞 點讚 ThumbsUp Strong'],['👎','弱 ThumbsDown Weak'],['🤝','握手 Shake HandsShake Handshake'],
+ ['✌️','胜利 勝利 Victory Peace VictoryHand'],['🙏','合十 祈祷 祈禱 Thanks Pray SaluteHands FoldedHands Worship'],['👌','OK 好的 NoProb'],
+ ['✊','拳头 拳頭 Fist'],['👊','拳击 拳擊 Punch'],['🤙','勾引 Beckon'],['🤘','摇滚 搖滾 RockOn'],
+ ['🤏','差劲 差勁 Loser Bad'],['🤞','勾手 FingerCrossed'],['🤌','让我想想 讓我想想'],['🫶','比心 HeartHands'],
+ ['🐷','猪 猪头 豬 豬頭 Pig PigHead'],['🐥','小鸡 小雞 Chick'],['🐧','企鹅 企鵝 Penguin'],['🐕','小狗 Dog'],
+ ['🍉','西瓜 Watermelon'],['🍺','啤酒 Beer'],['☕','咖啡 Coffee'],['🍚','饭 飯 米饭 米飯 Rice'],['🎂','蛋糕 Cake'],
+ ['🔪','菜刀 厨刀 廚刀 Cleaver Knife'],['💣','炸弹 炸彈 Bomb'],['💩','便便 便屎 Poop'],['☀️','太阳 太陽 Sun'],
+ ['🌙','月亮 Moon'],['🎉','庆祝礼炮 慶祝禮炮'],['🎁','礼物 禮物 Gift'],['🎈','气球 氣球 Balloon'],
+ ['🎆','烟花 煙花 焰火 Firework Fireworks'],['😓','汗 Sweats'],['🤝','抱拳 Fight'],['🧨','爆竹 鞭炮 Firecracker FireCrackerS'],['🧧','红包 紅包 Packet RedPacket'],
+ ['🀄','發 发 Fortune Blessed Rich'],['🕯️','蜡烛 蠟燭 Candle'],['🕊️','和平 PeaceDove'],['🌟','星星 Star'],
+ ['🏀','篮球 籃球 Basketball'],['⚽','足球 Soccer Football'],['🏓','乒乓 PingPong'],['☔','下雨 雨伞 雨傘 Rain Umbrella'],
+ ['⚡','闪电 閃電 Lightning'],['💊','药 藥 Pill'],['💰','钱 錢 Money MoneyBag'],['🚌','公交 巴士 Bus'],
+ ['🚗','汽车 汽車 Car'],['🎤','话筒 話筒 Microphone'],['🎵','音乐 音樂 Music'],['🍻','干杯 乾杯 Cheers'],
+ ['🍜','面条 麵條 面 麵 Noodles'],['🍦','冰激凌 冰淇淋 IceCream'],['🍓','草莓 Strawberry'],['🍎','苹果 蘋果 Apple'],
+ ['🕺','跳跳 Waddle'],['🫨','发抖 發抖 Tremble'],['💫','转圈 轉圈 Twirl'],['🎤','K歌 Karaoke'],
+ ['😋','美味 Yummy'],['🙌','欢呼 歡呼 Hooray'],['✅','达成 達成 Achievement'],['🍊','大吉大利'],
+ ['😄','笑脸 笑臉 笑 哈哈 大笑 Haha Happy'],['🥳','福 福气 福氣 Blessing'],['🔥','火 Fire'],['💯','满分 滿分 100分']
+])for(const name of names.split(' '))faceNames.set(faceKey(name),glyph);
+
+// Fold full-width ASCII without changing UTF-16 offsets in the original text.
+function foldWidth(s){
+ return s.replace(/[\u3000\uff01-\uff5e]/g,c=>c==='　'?' ':String.fromCharCode(c.charCodeAt(0)-0xfee0))
+}
+function literal(q,flags='iu'){
+ return new RegExp(foldWidth(q).replace(/[.*+?^$()|[\]\\]/g,'\\$&'),flags)
+}
+function wordsOf(q){
+ return [...new Set(foldWidth(txt(q)).trim().split(/\s+/).filter(Boolean))]
+}
+function highlight(node,value,q,faces=true){
+ const text=txt(value),ranges=[];
+ if(q){
+  const terms=wordsOf(q),folded=foldWidth(text);
+  // Prefer a single highlight for intact phrases. A match can also span
+  // separate words in any order. Work in the original UTF-16 coordinates.
+  const pieces=terms.length>1?[foldWidth(q).trim(),...terms]:terms;
+  const matches=[];
+  for(const part of pieces){
+   const re=literal(part,'giu');let hit,n=0;
+   while(n++<150&&(hit=re.exec(folded)))matches.push([hit.index,re.lastIndex])
+  }
+  matches.sort((a,b)=>a[0]-b[0]||b[1]-a[1]);
+  for(const range of matches){
+   const last=ranges[ranges.length-1];
+   if(last&&last[1]>=range[0])last[1]=Math.max(last[1],range[1]);
+   else if(ranges.length<150)ranges.push(range);
+   else break
+  }
+ }
+ // 用原字符串的偏移量高亮，搜索“捂脸”时也能选中整个 [捂脸]。
+ let pos=0,at=0;
+ function plain(end){
+  while(pos<end&&at<ranges.length){
+   const [left,right]=ranges[at];
+   if(left>=end)break;
+   if(left>pos)node.append(text.slice(pos,left));
+   if(right>pos)node.append(el('mark','',text.slice(Math.max(left,pos),Math.min(end,right))));
+   pos=Math.max(pos,Math.min(end,right));
+   if(right<=pos)at++
+  }
+  if(pos<end)node.append(text.slice(pos,end));pos=end
+ }
+ if(faces&&text.includes('[')){
+  const tokens=/\x60+|\[([^\[\]\r\n]{1,30})\]/g;let token,code=0,count=0;
+  while(count<500&&(token=tokens.exec(text))){
+   const [raw,name]=token;
+   if(!name){if(!code||code===raw.length)code=code?0:raw.length;continue}
+   if(code||text[token.index-1]==='\\'||text[tokens.lastIndex]==='(')continue;
+   const glyph=faceNames.get(faceKey(name));if(!glyph)continue;
+   plain(token.index);
+   const face=el('span','face',raw);
+   face.title=raw;face.dataset.glyph=glyph;face.setAttribute('role','img');face.setAttribute('aria-label',raw);
+   if(at<ranges.length&&ranges[at][0]<tokens.lastIndex){
+    const mark=el('mark');mark.append(face);node.append(mark)
+   }else node.append(face);
+   pos=tokens.lastIndex;while(at<ranges.length&&ranges[at][1]<=pos)at++;count++
+  }
+ }
+ plain(text.length)
+}
+const app=$('app'),box=$('messages'),records=$('records'),state=$('state'),filter=$('filter'),query=$('query');
+const command=typeof navigator!=='undefined'&&navigator.platform&&!/Mac|iPhone|iPad|iPod/.test(navigator.platform)?'Ctrl+':'⌘';
+const currentSearch=(command==='⌘'?'⇧':'Shift+')+command+'F';
+$('key').textContent=command+'K';
+function localizeShortcuts(){
+$('browseBtn').title=tr('查找联系人和群聊（')+command+'K'+tr('）');
+$('findBtn').title=tr('搜索消息和文件名（')+command+'F'+tr('）');
+$('here').title=tr('在当前聊天中搜索（')+currentSearch+tr('）');
+}
+localizeShortcuts();
+let current=null, selected=null, list=[], listAt=0, currentButton=null,hitButton=null,revision=0, busy=false, activeMedia=null, anchor='',searchTerm='';
+function stopMedia(){if(activeMedia){activeMedia.pause();activeMedia=null}}
+document.addEventListener('play',e=>{if(e.target!==activeMedia){stopMedia();activeMedia=e.target}},true);
+function line(title,when){const r=el('span','line');r.append(el('strong','one',title),el('time','',when));return r}
+function moreChats(){
+ const outside=$('chats'),end=Math.min(list.length,listAt+75);
+ for(;listAt<end;listAt++){
+  const c=list[listAt],name=entryName(c),b=el('button','conv'),s=el('span','summary');
+  if(c===current){b.setAttribute('aria-current','true');currentButton=b}
+  b.dataset.id=c.id;b.title=[name,identities.get(c)].filter(Boolean).join('\n');
+  const preview=txt(c.preview).replace(/\s+/g,' '),summary=el('span','preview one');
+  highlight(summary,/^\[(?:引用|分享)\] /.test(preview)?preview.split('引用内容：',1)[0]:c.previewIssue?tr('正文未能读取'):caption(preview,c.previewKind)||tr('暂无消息'),'');
+  s.append(line(name,stamp(c.latest)));identity(c,s);s.append(summary);
+  if(identities.has(c))b.classList.add('named');
+  b.append(avatar(name,c.kind==='group',false,c.avatar),s);b.onclick=()=>show(c,null,b);outside.append(b)
+ }
+}
+function filterList(){
+ const f=filter.value.trim(),pattern=f&&literal(f);$('key').hidden=!!filter.value;$('erase').hidden=!filter.value;
+ $('searchMessages').hidden=!f||!chats.length;
+ $('searchLabel').textContent=f?tr('在消息中搜索「')+filter.value.trim()+tr('」'):'';
+ list=f?chats.filter(c=>[c.name,c.user,accountLabel(c),c.account,aliases(c)].some(v=>pattern.test(foldWidth(txt(v))))):chats;
+ $('chats').replaceChildren();$('chats').scrollTop=0;listAt=0;currentButton=null;
+ if(!list.length)empty($('chats'),!ok?tr('未找到聊天数据'):f?tr('没有同名联系人或群聊'):tr('暂无可显示的聊天'),
+  !ok?indexHelp:f?tr('想找聊天内容？点上方的「在消息中搜索」。'):verifyHelp,'find');
+ else moreChats()
+}
+filter.oninput=filterList;$('erase').onclick=()=>{filter.value='';filterList();filter.focus()};
+$('chats').onscroll=()=>{const n=$('chats');if(n.scrollTop+n.clientHeight>n.scrollHeight-450)moreChats()};
+// 数据文件采用经典脚本回调，在本地打开时无需跨域请求。
+const lru=new Map(),pending=new Map();
+window.WXChunk=(id,i,rows)=>{
+ const job=pending.get(id+'/'+i);
+ if(!job||job.id!==id||job.i!==i)return;
+ if(job.called){job.rows=null;return}
+ job.called=true;
+ if(Array.isArray(rows)&&rows.length>0&&rows.length<=600&&(!job.size||job.size===rows.length)
+    &&rows.every(m=>m&&typeof m==='object'&&!Array.isArray(m)&&(!index.integrityVersion||
+       Number.isSafeInteger(m.t)&&typeof m.me==='boolean'&&typeof m.k==='string'&&typeof m.text==='string'&&typeof m.who==='string')))job.rows=batch?rows.map(m=>inFolder(m,job.folder)):rows
+};
+function chunk(c,i){
+ if(location.protocol!=='file:')return Promise.reject(new Error(tr('请直接打开本地网页')));
+ const key=c.id+'/'+i;
+ if(lru.has(key)){const d=lru.get(key);lru.delete(key);lru.set(key,d);return Promise.resolve(d)}
+ if(pending.has(key))return pending.get(key).promise;
+ if(batch&&!folders.has(c.folder))return Promise.reject(new Error(tr('找不到聊天文件夹')));
+ const s=el('script'),job={id:c.id,i,folder:c.folder,size:index.integrityVersion?Math.min(c.count-600*i,600):0};
+ job.promise=new Promise((yes,no)=>{
+  function finish(ok){s.remove();pending.delete(key);
+   if(!ok||!job.rows){no(new Error(tr('无法读取消息分块')));return}
+   lru.set(key,job.rows);if(lru.size>10)lru.delete(lru.keys().next().value);yes(job.rows)
+  }
+  s.onload=()=>finish(true);s.onerror=()=>finish(false)
+ });
+ pending.set(key,job);s.src=(batch?c.folder+'/':'')+dataFolder+'/'+c.id+'/'+i+'.js';document.head.append(s);return job.promise
+}
+const imageExt=/\.(?:jpg|jpeg|jfif|png|apng|gif|webp|bmp|avif|heic|heif|tiff?)$/i,videoExt=/\.(?:mp4|m4v|mov|webm|ogv|mkv|avi|3gp)$/i,audioExt=/\.(?:m4a|mp3|aac|wav|ogg|opus|oga|flac|amr|caf|webm|mp4)$/i;
+const singleAsset=/^(?:聊天文件\/(?:图片|视频|语音|附件|原始文件|表情包)|归档资料（请保留）\/视频封面)\/(?:[0-9]{4}-[0-9]{2}-[0-9]{2} [0-9]{2}-[0-9]{2}-[0-9]{2}|时间未知) · [^/\\:*?"<>|#%\x00-\x1f\x7f]+\.[a-z0-9]{1,12}$/;
+function local(v,type){
+ if(location.protocol!=='file:'||typeof v!=='string'||/[\r\n]/.test(v))return '';
+ let relative=v;
+ if(batch){
+  const i=v.indexOf('/');
+  if(i<1||!folders.has(v.slice(0,i)))return '';
+  relative=v.slice(i+1)
+ }
+ if(type&&!type.test(relative))return '';
+ if(separate)return ok&&(avatarExt.test(relative)||singleAsset.test(relative))?v:'';
+ if(!/^media\/(?:[a-z0-9_-][a-z0-9_.-]*\/)*[a-z0-9_-][a-z0-9_.-]*$/i.test(v))return '';
+ return v
+}
+const forbidden=/\.(?:html?|xhtml|shtml|mht(?:ml)?|svgz?|xml|xsl|css|js|mjs|vbs|jsx?|cmd|bat|sh|zsh|bash|ps1|command|url|webloc|lnk|app|exe|msi|scpt|applescript|jar|dmg|pkg|desktop|workflow|hta|reg|scr|com)$/i;
+function link(path,name,label,cls=''){
+ if(!local(path)||forbidden.test(path))return null;
+ const a=el('a',cls,label);
+ const clean=txt(name).replace(/[\\/:*?"<>|\u0000-\u001f\u007f\u200b-\u200f\u202a-\u202e\u2066-\u2069]/g,'_').trim().replace(/^\.+|\.+$/g,'');
+ const suffix=/\.[a-z0-9]+$/i.exec(path)?.[0].toLowerCase();
+ a.download=suffix&&clean.toLowerCase().endsWith(suffix)&&!forbidden.test(clean)?clean:path.split('/').pop();
+ // Some browsers preview a file: link instead of honoring download. Keep
+ // the conversation and its current search intact in the original tab.
+ a.href=path;a.target='_blank';a.rel='noreferrer noopener';a.draggable=false;return a
+}
+// Message media is local to a single chat. Only avatars and stickers have
+// shared folders; those use their own filename and file-type checks.
+function mediaForChat(m,chat){
+ const scoped={...m};
+ for(const key of ['src','raw','poster'])if(m[key]){
+  const parts=local(m[key]).split('/');
+  const area=key==='raw'?'原始文件':key==='poster'?'视频封面':({image:'图片',audio:'语音',video:'视频',file:'附件'})[m.k];
+  const owner=batch?parts.shift()===chat.folder:chat===chats[0];
+  const valid=separate?owner&&parts[0]===(key==='poster'?dataFolder:'聊天文件')&&parts[1]===area:parts[1]===chat.id;
+  if(parts.length!==3||!valid){
+   delete scoped[key];
+   if(!scoped.missing)scoped.missing=tr('未找到与这条消息匹配的文件')
+  }
+ }
+ return scoped
+}
+function fileSize(size){
+ const n=number(size);
+ if(!n)return '';
+ if(n<1024)return n+' B';
+ if(n<1048576)return (n/1024).toFixed(1)+' KB';
+ if(n<1073741824)return (n/1048576).toFixed(1)+' MB';
+ return (n/1073741824).toFixed(2)+' GB'
+}
+function attachment(m,q){
+ const path=local(m.src)||local(m.raw),name=txt(m.name)||path.split('/').pop()||tr('附件'),ext=/\.([a-z0-9]{1,9})$/i.exec(name);
+ const a=link(path,name,'','card bubble'),node=a||el('div','card bubble'),doc=el('span','doc',ext?ext[1].toUpperCase().slice(0,4):tr('文件')),body=el('span','summary'),title=el('span','filename');
+ if(ext){const e=ext[1].toLowerCase();doc.style.background=e==='pdf'?'#e2635a':/^(xls|csv)/.test(e)?'#35a678':/^(zip|rar|7z|gz)/.test(e)?'#dfac4a':'#689ad7'}
+ highlight(title,name,q,false);node.title=name;const status=a?tr('打开或保存附件'):missingText(m,path?tr('此格式不提供下载'):tr('附件未导出'));
+ body.append(title,el('small','',[fileSize(m.size),status].filter(Boolean).join(' · ')));node.append(doc,body);if(a)node.append(svg('save'));return node
+}
+function missingText(m,fallback){
+ const type=labels[m.k]||tr('附件'),reason=txt(m.missing);
+ if(!reason)return fallback||type+tr('未导出');
+ if(reason==='未勾选此类文件')return tr('导出时未勾选{0}',type);
+ if(reason==='备份中未找到可读取的文件')return tr('备份中没有可读取的{0}',type);
+ const detail=statusLabel(reason);
+ return detail.includes(type)?detail:type+' · '+detail
+}
+function badgeMissing(m,reason){
+ const n=el('div','bubble unavailable');
+ n.append(svg(({image:'picture',sticker:'picture',audio:'audio',video:'video'})[m.k]||'file'),el('span','',reason||missingText(m)));return n
+}
+function moreLink(holder,path,name,title){
+ const linkNode=link(path,name,title);
+ if(linkNode){const tip=el('div','extra');tip.append(linkNode);holder.append(tip)}
+}
+function imagePath(m){
+ if(m.k==='sticker')return m.playable===false?'':local(m.src,stickerExt);
+ if(m.k==='video')return local(m.poster,imageExt);
+ return (m.playable===false?'':local(m.src,imageExt))||local(m.poster,imageExt)
+}
+function visualData(chat,m){
+ if(messageKind(m)==='sticker')return m.k==='sticker'?{k:'sticker',text:messageText(m).slice(0,200),src:local(m.src,stickerExt),missing:m.missing,playable:m.playable}:
+  {k:'sticker',text:'[表情]',missing:'这次导出未包含表情原图'};
+ return mediaForChat(m,chat)
+}
+let viewer=null,gesture=null;
+function syncLight(){
+ if(!viewer)return;
+ const {job,index,origin,waiting}=viewer;
+ const sequence=job||origin;
+ $('prevImage').hidden=$('nextImage').hidden=!sequence;
+ $('prevImage').disabled=waiting||(job?index===0:viewer.first);
+ $('nextImage').disabled=waiting||(job?index+1>=job.count:viewer.last);
+ if(job)$('imageCount').textContent=fmt(index+1)+' / '+fmt(job.count)+(job.done?'':'…')
+}
+function openTile(hit){
+ const job=run,index=hit.ordinal;
+ if(!job||!renderedHits(job).includes(hit)||!hit.media)return;
+ selectedImage=hit;markHit(hit);
+ viewer={job,hit,index,waiting:false};
+ openImage(hit.media,imagePath(hit.media),hit.media.thumb,null,true)
+}
+function openImage(m,path,thumb,origin=null,continuing=false){
+ if(!continuing)viewer={origin,waiting:false};
+ stopMedia();
+ const img=$('large'),tools=$('tools'),lamp=$('lamp'),kind=m.k==='video'?tr('视频封面'):tr('缩略图'),problem=$('imageProblem');
+ const {hit}=viewer;
+ const sender=hit?resultTitle(hit):origin?speakerName(origin.chat,origin.m):'';
+ const chat=hit?.chat||origin?.chat;
+ const imageDate=hit?.t||origin?.m.t;
+ $('imageCaption').textContent=[hit&&!hereOnly&&chat?entryName(chat):'',sender,imageDate?fullStamp(imageDate):''].filter(Boolean).join('  ·  ');
+ $('imageCaption').title=$('imageCaption').textContent;
+ $('imageCount').textContent='';$('imageContext').hidden=!hit&&!origin;
+ const zoom=el('button','',tr('放大'));
+ lamp.classList.remove('zoom');lamp.scrollTop=lamp.scrollLeft=0;img.style.width='';
+ img.ondblclick=zoom.onclick=()=>{
+  const enlarge=!lamp.classList.contains('zoom'),width=Math.max(img.naturalWidth,img.clientWidth*2);
+  if(enlarge&&!width)return;
+  lamp.classList.toggle('zoom',enlarge);img.style.width=enlarge?width+'px':'';
+  zoom.textContent=enlarge?tr('还原'):tr('放大');
+  lamp.scrollLeft=(lamp.scrollWidth-lamp.clientWidth)/2;lamp.scrollTop=(lamp.scrollHeight-lamp.clientHeight)/2
+ };
+ img.onerror=()=>{problem.textContent=tr('图片无法显示，请检查导出文件夹');problem.hidden=false;img.hidden=true;zoom.disabled=true};
+ tools.replaceChildren();
+ if(viewer.job||origin)tools.append(el('span','keyHint',tr('← → 切换　空格或 Esc 收起')));
+ img.hidden=!path;problem.hidden=!!path;
+ if(path){
+  img.alt=m.k==='sticker'?txt(m.text)||tr('表情'):thumb?kind:tr('聊天图片');img.src=path;
+  tools.append(zoom);
+  if(thumb)tools.append(el('span','',m.raw?tr((m.k==='video'?'视频封面':'缩略图')+'预览'):tr(m.k==='video'?'仅有视频封面':'仅有缩略图')));
+  const a=link(path,thumb?'':m.name,thumb?tr('保存')+kind:m.k==='sticker'?tr('保存表情'):tr('保存图片'));if(a)tools.append(a)
+ }else{
+  img.removeAttribute('src');problem.textContent=missingText(m,tr('没有可显示的图片'))
+ }
+ const raw=m.k==='image'&&m.raw!==path&&link(m.raw,'',tr('另存原件'));if(raw)tools.append(raw);
+ if(origin){
+  viewer.first=!origin.c&&!origin.i;
+  viewer.last=origin.c===origin.chat.chunks-1&&origin.i===origin.len-1
+ }
+ syncLight();
+ if(!$('light').open)$('light').showModal()
+}
+function revealImage(hit){
+ if(hit?.preview){
+  hit.preview.focus({preventScroll:true});
+  hit.preview.scrollIntoView?.({block:'nearest',inline:'nearest'})
+ }
+}
+async function stepImage(dir){
+ const view=viewer;
+ if(!view||!$('light').open||view.waiting||$(dir<0?'prevImage':'nextImage').disabled)return;
+ view.waiting=true;syncLight();
+ try{
+  if(view.job){
+   const at=view.index+dir,job=view.job;
+   if(run!==job||at<0||at>=job.count)return;
+   const page=Math.floor(at/pageSize);
+   let hit=renderedHits(job).find(h=>h?.ordinal===at);
+   if(!hit&&page!==searchPage){
+    await goPage(page-searchPage);
+    if(viewer!==view||!$('light').open||run!==job||searchPage!==page)return;
+    hit=job.hits[at%pageSize]
+   }
+   if(!hit){$('imageCount').textContent=tr('读取失败');return}
+   openTile(hit);
+   hit.preview?.scrollIntoView?.({block:'nearest',inline:'nearest'});
+  }else if(view.origin){
+   const {chat,c,i,m}=view.origin,kind=messageKind(m);
+   for(let n=c;n>=0&&n<chat.chunks;n+=dir){
+    const rows=await chunk(chat,n);
+    if(viewer!==view||!$('light').open||chat!==current)return;
+    for(let j=n===c?i+dir:dir>0?0:rows.length-1;j>=0&&j<rows.length;j+=dir){
+     const other=rows[j];if(messageKind(other)!==kind)continue;
+     const media=visualData(chat,other);
+     const origin={chat,c:n,i:j,m:other,len:rows.length,moved:true};
+     openImage(media,imagePath(media),media.thumb,origin);
+     return
+    }
+    if(n!==c){await pause();if(viewer!==view||!$('light').open)return}
+   }
+   if(dir<0)view.first=true;else view.last=true;
+   $('imageCount').textContent=dir<0?tr('已经是第一张'):tr('已经是最后一张')
+  }
+ }catch{if(viewer===view)$('imageCount').textContent=tr('无法读取图片')}
+ finally{if(viewer===view){view.waiting=false;syncLight()}}
+}
+$('prevImage').onclick=()=>stepImage(-1);$('nextImage').onclick=()=>stepImage(1);
+$('imageContext').onclick=()=>{
+ const view=viewer;if(!view)return;
+ viewer=null;$('light').close();
+ if(view.hit)showHit(view.hit);
+ else if(view.origin){const {chat,c,i}=view.origin;show(chat,{chat,c,i,q:''})}
+};
+$('lamp').onclick=e=>{if(e.target===$('lamp'))closeImage()};
+$('lamp').ontouchstart=e=>{gesture=e.touches.length===1?e.touches[0]:null};
+$('lamp').ontouchend=e=>{
+ if(!gesture||!e.changedTouches.length||$('lamp').classList.contains('zoom'))return;
+ const t=e.changedTouches[0],dx=t.clientX-gesture.clientX,dy=t.clientY-gesture.clientY;
+ gesture=null;
+ if(Math.abs(dx)>65&&Math.abs(dx)>Math.abs(dy)*2)stepImage(dx<0?1:-1)
+};
+function closeImage(){
+ $('light').close();
+ // Browsers dispatch the close event later. Restore the actual tile before
+ // another Space can open the previously focused one.
+ if(viewer)finishImage()
+}
+$('closeLight').onclick=closeImage;
+$('light').onclose=finishImage;
+function finishImage(){
+ if($('light').open)return;
+ const previous=viewer;viewer=null;gesture=null;
+ const img=$('large');img.ondblclick=img.onerror=null;img.removeAttribute('src');$('tools').replaceChildren();
+ if(previous?.hit&&app.classList.contains('searching'))revealImage(previous.hit);
+ if(previous?.origin?.moved){
+  const {chat,c,i}=previous.origin;
+  if(chat===current)show(chat,{chat,c,i,q:''})
+ }
+}
+async function readFull(hit){
+ const chat=hit.chat;
+ fullHit=hit;stopMedia();$('fullTitle').textContent=resultTitle(hit)+' · '+fullStamp(hit.t);
+ $('fullBody').textContent=tr('正在读取…');$('fullText').showModal();
+ try{
+  const m=(await chunk(chat,hit.c))[hit.i];
+  if(fullHit!==hit||!$('fullText').open)return;
+  const body=$('fullBody');body.replaceChildren();highlight(body,searchBody(m),hit.q,m.k==='text');
+  body.scrollTop=0;body.querySelector('mark')?.scrollIntoView?.({block:'center'});body.focus({preventScroll:true})
+ }catch{if(fullHit===hit)$('fullBody').textContent=verifyHelp}
+}
+$('closeFull').onclick=()=>$('fullText').close();
+$('fullContext').onclick=()=>{if(fullHit){const h=fullHit;$('fullText').close();showHit(h)}};
+$('fullText').onclose=()=>{if(!$('fullText').open){fullHit=null;$('fullBody').replaceChildren()}};
+function photo(m,path,thumb,origin=null){
+ const b=el('button','media'),img=el('img'),kind=m.k==='video'?tr('视频封面'):tr('缩略图');
+ img.alt=thumb?kind:tr('聊天图片');img.loading='lazy';img.decoding='async';b.title=thumb?tr('查看')+kind:tr('查看大图');b.onclick=()=>openImage(m,path,thumb,origin);
+ img.onerror=()=>{
+  const backup=local(m.poster,imageExt);
+  if(backup&&backup!==path)b.replaceWith(photo(m,backup,true,origin));
+  else {const n=el('div');n.append(badgeMissing(m,(thumb?kind:tr('图片'))+tr('无法显示')));moreLink(n,path,m.name,thumb?tr('保存')+kind:tr('保存图片文件'));b.replaceWith(n)}
+ };
+ b.append(img);if(thumb)b.append(el('span','tag',m.raw?tr((m.k==='video'?'视频封面':'缩略图')+'预览'):tr(m.k==='video'?'仅视频封面':'仅缩略图')));img.src=path;return b
+}
+function sticker(m,q,origin=null){
+ const path=m.playable===false?'':local(m.src,stickerExt),desc=txt(m.text).trim()||'[表情]';
+ function unavailable(){
+  const n=el('div','bubble unavailable'),text=el('span');
+  const reason=missingText(m,tr('本地表情不可用'));
+  highlight(text,/^\[(?:表情|动画表情)\]$/.test(desc)?reason:desc+' · '+reason,q);
+  n.append(svg('picture'),text);return n
+ }
+ if(!path)return unavailable();
+ const button=el('button','media sticker'),img=el('img');
+ img.alt=desc;img.loading='lazy';img.decoding='async';
+ button.title=desc+tr(' · 查看大图');button.onclick=()=>openImage(m,path,false,origin);
+ img.onerror=()=>button.replaceWith(unavailable());
+ button.append(img);img.src=path;return button
+}
+function voice(m,path){
+ const line=el('div','voiceLine'),button=el('button','bubble voice'),audio=el('audio'),duration=el('span','seconds'),wave=el('span','sound'),tip=el('span');
+ audio.preload='none';const durationLabel=v=>{duration.textContent=v>0?Math.max(1,Math.round(v))+'″':''};durationLabel(m.duration);
+ button.style.width=Math.round(82+Math.min(155,number(m.duration)*3.4))+'px';
+ const bars=[7,11,6,13,18,9,5,11,16,9,14,5,13,19,11,7,14,9,11,6,9,13,17,12,8,11,18,7,12,7];
+ for(const h of bars.slice(0,Math.min(30,10+Math.floor(number(m.duration)/2)))){const b=el('i');b.style.height=h+'px';wave.append(b)}
+ function update(playing){tip.replaceChildren(svg(playing?'pause':'play'));button.title=playing?tr('暂停语音'):tr('播放语音');button.setAttribute('aria-label',button.title)}
+ update(false);button.append(tip,wave);line.append(button,duration,audio);
+ function fail(){if(activeMedia===audio)activeMedia=null;line.replaceWith(badgeMissing(m,tr('语音无法播放，可尝试保存后打开')))}
+ audio.onloadedmetadata=()=>{if(Number.isFinite(audio.duration))durationLabel(audio.duration)};
+ audio.onplay=()=>update(true);audio.onpause=()=>update(false);audio.onerror=fail;
+ audio.ontimeupdate=()=>Array.from(wave.children).forEach((b,i)=>b.classList.toggle('played',audio.currentTime/audio.duration>i/wave.children.length));
+ audio.onended=()=>{update(false);audio.currentTime=0};
+ button.onclick=()=>{
+  if(!audio.paused){audio.pause();return}
+  // Track immediately, before the asynchronous play event can arrive.
+  if(activeMedia!==audio){stopMedia();activeMedia=audio}
+  if(!audio.hasAttribute('src'))audio.src=path;
+  audio.play().catch(e=>{if(e.name!=='AbortError')fail()})
+ };
+ return line
+}
+function renderMedia(m,holder,q,origin=null){
+ if(m.k==='file'){holder.append(attachment(m,q));return}
+ const path=m.playable===false?'':local(m.src,({audio:audioExt,video:videoExt,image:imageExt})[m.k]);
+ const poster=local(m.poster,imageExt);
+ if(m.k==='image'&&(path||poster)){holder.append(photo(m,path||poster,m.thumb||!path,origin))}
+ else if(m.k==='video'&&path){
+  const v=el('video','movie');v.controls=true;v.preload='none';v.playsInline=true;if(poster)v.poster=poster;
+  v.onerror=()=>{const p=el('div');if(poster)p.append(photo(m,poster,true));p.append(badgeMissing(m,tr('视频无法播放')));v.replaceWith(p)};
+  v.src=path;holder.append(v);moreLink(holder,path,m.name,tr('保存视频'))
+ }else if(m.k==='audio'&&path){holder.append(voice(m,path));moreLink(holder,path,m.name,tr('保存语音'))}
+ else {if(poster)holder.append(photo(m,poster,true));holder.append(badgeMissing(m))}
+ if(m.raw&&m.raw!==path)moreLink(holder,m.raw,'',tr('另存原件'));
+ else if(!path&&m.src)moreLink(holder,m.src,m.name,tr('保存文件'))
+}
+// TIME-LOOKUP-BEGIN
+// Skip undated messages. Search the last dated row of each block, then the chosen block.
+async function locateTime(c,target,active=()=>true){
+ let left=0,right=c.chunks-1,after=null,before=null;
+ while(left<=right){
+  const mid=Math.floor((left+right)/2);
+  let b=mid,rows,end;
+  while(b>=left){
+   if(!active())return null;
+   rows=await chunk(c,b);
+   end=rows.length-1;
+   while(end>=0&&!titleTime(rows[end].t))end--;
+   if(end>=0)break;
+   b--
+  }
+  if(b<left){left=mid+1;continue}
+  const t=Number(rows[end].t);
+  if(t<target){
+   before={c:b,i:end,t};left=mid+1
+  }else{
+   after=b;right=b-1
+  }
+ }
+ if(!active())return null;
+ if(after===null)return before;
+ const rows=await chunk(c,after);
+ const i=rows.findIndex(m=>Number(m.t)>=target&&titleTime(m.t));
+ return i<0?null:{c:after,i,t:Number(rows[i].t)}
+}
+// TIME-LOOKUP-END
+
+// All dates and time entries use the viewer's local time zone.
+const calendar=$('timeline'),pickYear=$('yearPick'),pickMonth=$('monthPick'),clock=$('clock');
+const ymd=d=>[d.getFullYear(),pad(d.getMonth()+1),pad(d.getDate())].join('-');
+const monthOf=d=>d.getFullYear()*12+d.getMonth();
+const dayStart=d=>new Date(d.getFullYear(),d.getMonth(),d.getDate());
+const daysIn=m=>new Date(Math.floor(m/12),m%12+1,0).getDate();
+const localDate=(m,n)=>new Date(Math.floor(m/12),m%12,Math.min(n,daysIn(m)));
+const ranges=new WeakMap(),months=new WeakMap();
+let cal=null;
+async function bounds(chat,active){
+ if(ranges.has(chat))return ranges.get(chat);
+ let first=null,last=null;
+ for(let b=0;b<chat.chunks&&!first;b++){
+  if(!active())return null;
+  const data=await chunk(chat,b);
+  const i=data.findIndex(m=>titleTime(m.t));
+  if(i!==-1)first={c:b,i,t:Number(data[i].t)}
+ }
+ if(!first)return null;
+ for(let b=chat.chunks-1;b>=first.c&&!last;b--){
+  if(!active())return null;
+  const data=await chunk(chat,b);
+  for(let i=data.length-1;i>=0;i--)if(titleTime(data[i].t)){last={c:b,i,t:Number(data[i].t)};break}
+ }
+ const r={first,last,min:dayStart(titleTime(first.t)),max:dayStart(titleTime(last.t))};
+ ranges.set(chat,r);return r
+}
+function timeHint(s,problem=false){
+ $('timeHint').classList.toggle('problem',problem);
+ $('timeHint').textContent=s
+}
+function calDisabled(b){
+ for(const id of ['goTime','firstTime','lastTime','yearPick','monthPick','clock'])$(id).disabled=b;
+ $('monthDays').inert=b;
+ $('prevMonth').disabled=b||!cal?.range||cal.month===monthOf(cal.range.min);
+ $('nextMonth').disabled=b||!cal?.range||cal.month===monthOf(cal.range.max);
+}
+function chooseDay(s,day){
+ s.day=day;
+ const label=ymd(day);
+ $('dateChosen').textContent=label.replace(/-/g,' / ');
+ for(const b of $('monthDays').children){
+  const active=b.dataset.date===label;
+  b.setAttribute('aria-pressed',String(active));b.tabIndex=active?0:-1
+ }
+ const n=s.counts?.[day.getDate()];
+ $('dayCount').textContent=s.counts?(n?tr('当天 {0} 条消息',fmt(n)):tr('当天没有消息')):'';
+ timeHint(s.counts&&!n?tr('将定位到下一条消息。'):tr('使用本地时间，留空跳到当天第一条。'))
+}
+async function countMonth(s){
+ const m=s.month,chat=s.chat,id=++s.run;
+ const start=localDate(m,1).getTime()/1000,end=localDate(m+1,1).getTime()/1000;
+ const valid=()=>s===cal&&id===s.run&&calendar.open&&!s.locating;
+ let cache=months.get(chat);
+ if(!cache){cache=new Map();months.set(chat,cache)}
+ let counts=cache.get(m);
+ try{
+  if(!counts){
+   counts=Array(32).fill(0);
+   const first=start<=s.range.first.t?s.range.first:await locateTime(chat,start,valid);
+   if(!valid())return;
+   if(first&&first.t>=start&&first.t<end){
+    outer:for(let b=first.c;b<chat.chunks;b++){
+     if(!valid())return;
+     const data=await chunk(chat,b);
+     if(!valid())return;
+     for(const r of data){
+      const d=titleTime(r.t);if(!d)continue;
+      if(r.t>=end)break outer;
+      if(r.t>=start)counts[d.getDate()]++
+     }
+     if(b%8===7)await new Promise(resolve=>setTimeout(resolve,0))
+    }
+   }
+   cache.set(m,counts)
+  }
+  if(!valid())return;
+  s.counts=counts;
+  for(const b of $('monthDays').children){
+   const n=counts[Number(b.textContent)];
+   b.classList.toggle('dot',!!n);
+   if(n)b.title=messageCount(n)
+  }
+  chooseDay(s,s.day)
+ }catch{if(valid())$('dayCount').textContent=tr('部分日期的记录未能读取')}
+}
+function paintMonth(s,month,day){
+ const lo=s.range.min,hi=s.range.max;
+ s.month=Math.max(monthOf(lo),Math.min(monthOf(hi),month));s.counts=null;
+ const year=Math.floor(s.month/12),mo=s.month%12;
+ pickYear.value=String(year);pickMonth.value=String(mo);
+ for(const opt of pickMonth.options){
+  const key=year*12+Number(opt.value);opt.disabled=key<monthOf(lo)||key>monthOf(hi)
+ }
+ const grid=$('monthDays');grid.replaceChildren();
+ for(let i=1;i<=daysIn(s.month);i++){
+  const d=localDate(s.month,i),b=el('button','',i);
+  if(i===1)b.style.gridColumnStart=String((d.getDay()+6)%7+1);
+  b.dataset.date=ymd(d);b.setAttribute('aria-label',language==='en'?d.toLocaleDateString('en',{dateStyle:'long'}):year+'年'+(mo+1)+'月'+i+'日');
+  b.disabled=d<lo||d>hi;
+  b.onclick=()=>chooseDay(s,d);
+  b.onkeydown=e=>{
+   const delta={ArrowUp:-7,ArrowDown:7,ArrowLeft:-1,ArrowRight:1}[e.key];
+   if(!delta||e.isComposing||e.altKey||e.ctrlKey||e.metaKey)return;
+   e.preventDefault();
+   const next=new Date(year,mo,i+delta);
+   if(next<lo||next>hi)return;
+   if(monthOf(next)===s.month)chooseDay(s,next);else paintMonth(s,monthOf(next),next.getDate());
+   grid.children[next.getDate()-1].focus()
+  };
+  grid.append(b)
+ }
+ calDisabled(false);
+ chooseDay(s,new Date(Math.max(+lo,Math.min(+hi,+localDate(s.month,day)))));
+ countMonth(s)
+}
+function inViewTime(){
+ const boxRect=box.getBoundingClientRect();
+ let near=null,diff=Infinity;
+ for(const p of shown){
+  if(!titleTime(p.m.t))continue;
+  const rect=p.node.getBoundingClientRect();
+  if(rect.top>boxRect.bottom||rect.bottom<boxRect.top)continue;
+  if(p.node.classList.contains('located'))return p.m.t;
+  const d=Math.abs((rect.top+rect.bottom-boxRect.top-boxRect.bottom)/2);
+  if(d<diff){near=p.m.t;diff=d}
+ }
+ return near||current?.latest
+}
+async function openTime(){
+ if(!current||calendar.open||$('light').open||$('info').open)return;
+ const s=cal={chat:current,run:0,range:null,locating:false};
+ clock.value='';$('dateChosen').textContent=$('dayCount').textContent='';
+ pickYear.replaceChildren();pickMonth.replaceChildren();$('monthDays').replaceChildren();
+ calDisabled(true);$('rangeTime').textContent=tr('正在读取消息日期…');timeHint('');
+ calendar.showModal();
+ try{
+  const r=await bounds(s.chat,()=>cal===s&&calendar.open);
+  if(cal!==s||!calendar.open)return;
+  if(!r){$('rangeTime').textContent=tr('没有带时间的消息。');return}
+  s.range=r;
+  $('rangeTime').textContent=tr('消息范围  ')+ymd(r.min)+tr('  至  ')+ymd(r.max);
+  for(let i=r.min.getFullYear();i<=r.max.getFullYear();i++)pickYear.add(new Option(language==='en'?String(i):i+' 年',String(i)));
+  for(let i=0;i<12;i++)pickMonth.add(new Option(language==='en'?new Date(2024,i,1).toLocaleDateString('en',{month:'short'}):(i+1)+' 月',String(i)));
+  const d=titleTime(inViewTime())||r.max;
+  paintMonth(s,monthOf(d),d.getDate())
+ }catch{if(cal===s)$('rangeTime').textContent=tr('消息日期读取失败。请检查导出文件夹是否完整。')}
+}
+$('jump').onclick=openTime;
+$('closeTime').onclick=()=>calendar.close();
+calendar.onclose=()=>{if(!calendar.open)cal=null};
+calendar.onclick=e=>{
+ if(e.target!==calendar)return;
+ const r=calendar.getBoundingClientRect();
+ if(e.clientX<r.left||e.clientY<r.top||e.clientX>r.right||e.clientY>r.bottom)calendar.close()
+};
+pickYear.onchange=pickMonth.onchange=()=>paintMonth(cal,Number(pickYear.value)*12+Number(pickMonth.value),cal.day.getDate());
+$('prevMonth').onclick=()=>paintMonth(cal,cal.month-1,cal.day.getDate());
+$('nextMonth').onclick=()=>paintMonth(cal,cal.month+1,cal.day.getDate());
+function readClock(date,v){
+ v=v.trim().replace('：',':').replace(/[０-９]/g,c=>String(c.charCodeAt(0)-65296));
+ const m=/^(\d{1,2})(?::?(\d{2}))?$/.exec(v||'00');
+ if(!m)return null;
+ const h=Number(m[1]),minutes=Number(m[2]||0);
+ if(h>23||minutes>59)return null;
+ const d=new Date(date.getFullYear(),date.getMonth(),date.getDate(),h,minutes);
+ return d.getHours()===h&&d.getMinutes()===minutes&&ymd(d)===ymd(date)?d:null
+}
+async function goTime(mode){
+ const s=cal;
+ if(!s?.range||s.locating)return;
+ let goal=readClock(s.day,clock.value);
+ if(!mode&&!goal){timeHint(tr('请输入有效的本地时间，例如 14:30 或 1430。'),true);clock.focus();return}
+ s.locating=true;calDisabled(true);timeHint(tr('正在定位…'));
+ try{
+  const result=mode?s.range[mode]:await locateTime(s.chat,goal.getTime()/1000,()=>cal===s&&calendar.open);
+  if(s!==cal||!calendar.open||current!==s.chat)return;
+  if(!result)throw new Error('time');
+  const actual=titleTime(result.t),day=ymd(actual),when=day+' '+hm(actual)+':'+pad(actual.getSeconds());
+  let note=mode==='first'?'最早一条':mode==='last'?'最新一条':'已定位';
+  if(!mode&&result.t*1000<goal.getTime())note='此后没有消息，已到最后一条';
+  else if(!mode&&ymd(s.day)!==day)note=s.counts?.[s.day.getDate()]===0?'当天没有消息，已到下一条':'当天此后没有消息，已到下一条';
+  calendar.close();cal=null;
+  if(hitButton){hitButton.removeAttribute('aria-current');hitButton=null}
+  await show(s.chat,{...result,q:'',jumpKey:note,when,jump:tr(note)+' · '+when})
+ }catch{
+  if(cal!==s)return;
+  s.locating=false;calDisabled(false);timeHint(tr('无法定位，请检查聊天记录文件是否完整。'),true)
+ }
+}
+$('firstTime').onclick=()=>goTime('first');$('lastTime').onclick=()=>goTime('last');$('goTime').onclick=()=>goTime('');
+clock.onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();goTime('')}};
+clock.oninput=()=>{if(cal?.range&&!cal.locating)timeHint(tr('使用 24 小时制，可输入 14:30 或 1430。'))};
+
+
+// 旧版归档有时把引用对象的整段微信元数据保存在正文中。只在引用区域识别它。
+function legacyReference(value){
+ const sample=value.trimStart().slice(0,2048)
+  .replace(/^[A-Za-z0-9_.@-]{2,128}(?::|\*#\*)\r?\n\s*/,'')
+  .replace(/&(?:amp;){0,4}(?:lt|#0*60|#x0*3c);/gi,'<').replace(/&(?:amp;){0,4}(?:gt|#0*62|#x0*3e);/gi,'>');
+ const payload=sample.replace(/^<!\[CDATA\[\s*/i,'').replace(/^<\?xml\b[^>]*>\s*/i,'');
+ const item=payload.replace(/^<msg\b[^>]*>\s*/i,'');
+ const kind=/^<(img|videomsg|voicemsg|emoji|location|appmsg|sysmsg)\b/i.exec(item);
+ if(kind){
+  const label={img:tr('图片'),videomsg:tr('视频'),voicemsg:tr('语音'),emoji:tr('表情'),location:tr('位置'),appmsg:tr('分享或引用'),sysmsg:tr('系统消息')};
+  return '['+label[kind[1].toLowerCase()]+']'
+ }
+ return /^<(?:msg\b|\?xml\b|!DOCTYPE\b|!ENTITY\b)|\b(?:aeskey|cdnthumbaeskey|cdnmidimgurl|cdnthumburl)\s*=/i.test(payload)?tr('[引用消息]'):value
+}
+function quoteParts(m){
+ if(m.k!=='other')return null;
+ if(typeof m.quote?.reply==='string'&&typeof m.quote?.text==='string'&&m.quote.text){
+  return {reply:m.quote.reply,text:legacyReference(m.quote.text)}
+ }
+ const body=txt(m.text),sep='\n引用内容：';
+ if(!body.startsWith('[引用] ')&&!body.startsWith('[分享] '))return null;
+ const pos=body.indexOf(sep,5);
+ if(pos<0||pos+sep.length===body.length)return null;
+ return {reply:body.slice(5,pos).replace(/\r$/,''),text:legacyReference(body.slice(pos+sep.length))}
+}
+function messageText(m){
+ const text=txt(m.text);
+ // Older pages may still contain the raw system payload. Never apply this
+ // filter to ordinary messages, where "<...>" may be the user's own text.
+ if(m.k==='system'&&/(?:<|&(?:amp;)*(?:lt;|#0*60;|#x0*3c;)|\b(?:aeskey|cdnthumbaeskey|cdnmidimgurl|cdnthumburl)\s*=)/i.test(text))return tr('[系统通知]');
+ return text
+}
+function messageKind(m){
+ // Old exports without sticker files used an "other" placeholder. A person's
+ // typed "[表情]" is still kind "text" and must remain searchable as text.
+ if(m.k!=='other')return m.k;
+ if(quoteParts(m))return 'quote';
+ if(txt(m.text).startsWith('[链接]'))return 'link';
+ if(txt(m.text).startsWith('[小程序]'))return 'applet';
+ if(/^\[(?:转账|红包)\]/.test(txt(m.text)))return 'payment';
+ return /^\[(?:表情|动画表情)\]$/.test(txt(m.text))?'sticker':'other'
+}
+function hasIssue(m){return typeof m.issue==='string'&&m.issue.length>0}
+function matchesType(m,kind){
+ if(!kind)return true;
+ if(kind==='unreadable')return hasIssue(m);
+ // Match the exporter's missing count. A video cover without the video counts;
+ // an omitted type, a thumbnail, or an unplayable saved original does not.
+ if(kind==='missing')return ['image','audio','video','file'].includes(m.k)
+  &&!!m.missing&&m.missing!=='未勾选此类文件'&&!m.src&&!m.raw&&!m.thumb;
+ return kind===messageKind(m)
+}
+function searchNote(m,job){
+ if(!job.kind)return '';
+ if(job.kind==='unreadable'&&!job.q)return statusLabel(txt(m.issue).slice(0,120));
+ if(m.thumb)return m.raw?tr('缩略图预览，已保留原件'):tr('仅有缩略图');
+ if(m.playable===false&&m.raw)return tr('无法预览，已保留原件');
+ return m.missing?missingText(m):''
+}
+function searchBody(m){
+ const quote=quoteParts(m);
+ const text=quote?'[引用] '+quote.reply+'\n引用内容：'+quote.text:messageText(m);
+ return m.name&&m.name!==text?text+' '+txt(m.name):text
+}
+function unreadable(m){
+ const button=el('button','issue',tr('正文未能读取 · 查看原因'));
+ button.onclick=()=>{
+  const reason=txt(m.issue).slice(0,120);
+  const advice=/字典.*\b5\b/.test(reason)
+   ?tr('这条消息需要微信 5 号字典。请在「微信聊天导出」的「帮助」菜单中选「微信消息字典」，确认字典可用后从原备份重新导出。已有网页不会自动更新。')
+   :tr('这份导出中没有这条消息的可读正文。请在「微信聊天导出」中打开原备份，点「帮助与检查」，检查消息能否读出。');
+  infoChat=null;infoProblem=button.onclick;describe(tr('正文未能读取'),[[tr('原因'),statusLabel(reason)]],advice)
+ };
+ return button
+}
+function showSpeaker(chat,m){
+ return !m.me&&(chat.kind==='group'||chat.kind==='unknown'||m.who==='方向未知')
+}
+function record(point){
+ const {m}=point,wrap=el('div','record'),time=el('div','day',stamp(m.t,true)||tr('时间未知'));wrap.append(time);point.node=wrap;point.time=time;
+ const anchored=point.c+'-'+point.i===anchor;
+ if(anchored&&selected?.jump){wrap.classList.add('located');time.textContent=selected.jumpKey?tr(selected.jumpKey)+' · '+selected.when:selected.jump;time.setAttribute('role','status')}
+ const focused=anchored&&!selected?.jump;
+ const q=anchored?searchTerm:'',msg=messageText(m),who=speakerName(current,m);
+ const d=titleTime(m.t);
+ if(d){
+  wrap.title=ymd(d)+' '+hm(d)+':'+pad(d.getSeconds());
+  if(focused)time.textContent=wrap.title
+ }
+ if(m.k==='system'){
+  const n=el('div','system');if(hasIssue(m))n.append(unreadable(m));else highlight(n,msg||tr('系统消息'),q);
+  wrap.append(n);if(focused)n.classList.add('focused');return
+ }
+ const line=el('div','message'+(m.me?' mine':'')),holder=el('div','detail');
+ if(showSpeaker(current,m))holder.append(el('div','speaker',who));
+ const isMedia=['image','audio','video','file'].includes(m.k),quote=quoteParts(m);
+ const origin={chat:current,c:point.c,i:point.i,m,len:point.len};
+ if(isMedia)renderMedia(mediaForChat(m,current),holder,q,m.k==='image'?origin:null);
+ if(hasIssue(m))holder.append(unreadable(m));
+ else if(messageKind(m)==='sticker'){
+  holder.append(sticker(m.k==='sticker'?m:{k:'sticker',text:msg,missing:'这次导出未包含表情原图'},q,origin));
+  if(q&&msg&&!/^\[(?:表情|动画表情)\]$/.test(msg)&&local(m.src,stickerExt)){
+   const desc=el('div','extra');highlight(desc,msg,q);holder.append(desc)
+  }
+ }else if(quote){
+  const reply=el('div','bubble words'),ref=el('blockquote','reference');
+  ref.setAttribute('aria-label',tr('引用内容'));
+  highlight(reply,quote.reply||tr('[引用]'),q);highlight(ref,quote.text,q);holder.append(reply,ref)
+ }else if(!isMedia||msg.trim()&&!/^\[(?:图片|缩略图|语音|视频|小视频|文件|附件|表情|动画表情|image|audio|video|file)\]$/i.test(msg.trim())&&msg!==txt(m.name)){
+  const n=el('div',isMedia?'extra':'bubble words');highlight(n,caption(msg,m.k)||'['+(labels[m.k]||tr('其他消息'))+']',q,m.k==='text');holder.append(n)
+ }
+ if(focused)holder.classList.add('focused');line.append(avatar(who,false,m.me,portrait(m,current)),holder);wrap.append(line)
+}
+// 每次只把一小段历史挂到页面上，翻页时保留屏幕上的参照消息。
+let shown=[],lock=false;
+async function walk(chat,c,i,dir,n,rev){
+ const out=[];let failed=false;
+ while(c>=0&&c<chat.chunks&&out.length<n&&rev===revision){
+  let data;
+  try{data=await chunk(chat,c)}catch{failed=true;break}
+  if(rev!==revision)break;
+  if(i===null)i=dir>0?0:data.length-1;
+  while(i>=0&&i<data.length&&out.length<n){out.push({c,i,m:data[i],len:data.length});i+=dir}
+  c+=dir;i=null
+ }
+ return {rows:dir<0?out.reverse():out,failed}
+}
+function edgeLabel(dir,failed=false){
+ const button=$(dir<0?'earlier':'later'),where=dir<0?tr('更早的'):tr('后续');
+ button.classList.toggle('problem',failed);
+ button.textContent=failed?tr('消息读取失败，点此重试'):tr(dir<0?'查看更早的消息':'查看后续消息');
+ button.title=failed?verifyHelp:''
+}
+function refreshButtons(){
+ const first=shown[0],last=shown[shown.length-1];
+ $('earlier').hidden=!first||first.c===0&&first.i===0;
+ $('later').hidden=!last||last.c===current.chunks-1&&last.i===last.len-1;
+ $('earlier').disabled=$('later').disabled=busy;
+ updateLatest()
+}
+function updateLatest(){
+ $('latest').hidden=!shown.length||$('later').hidden&&box.scrollHeight-box.clientHeight-box.scrollTop<190
+}
+function insert(rows,dir){
+ for(const p of rows)record(p);
+ shown=dir<0?rows.concat(shown):shown.concat(rows);
+ const nodes=rows.map(p=>p.node);if(dir<0)records.prepend(...nodes);else records.append(...nodes);
+ if(shown.length>210){
+  edgeLabel(-dir);
+  for(const x of shown.splice(dir<0?210:0,shown.length-210)){
+   if(activeMedia&&x.node.contains(activeMedia))stopMedia();x.node.remove()
+  }
+ }
+ let previous;
+ for(const p of shown){
+  const date=titleTime(p.m.t),gap=date&&previous?date-previous:Infinity;
+  const sameGroup=!date?previous===null:gap>=0&&gap<300000&&date.toDateString()===previous.toDateString();
+  p.time.hidden=!p.time.textContent||p.c+'-'+p.i!==anchor&&sameGroup;
+  if(!p.time.hidden)previous=date
+ }
+ refreshButtons()
+}
+async function expand(dir){
+ if(busy||!shown.length||$(dir<0?'earlier':'later').hidden)return;
+ const version=revision,p=dir<0?shown[0]:shown[shown.length-1],button=$(dir<0?'earlier':'later');busy=true;refreshButtons();
+ button.textContent=tr('正在读取…');
+ try{
+  const {rows,failed}=await walk(current,p.c,p.i+dir,dir,64,version);
+  if(version!==revision)return;
+  const top=p.node.getBoundingClientRect().top;
+  edgeLabel(dir,failed);
+  insert(rows,dir);box.scrollTop+=p.node.getBoundingClientRect().top-top;
+ }catch{
+  if(version===revision)edgeLabel(dir,true)
+ }finally{if(version===revision){busy=false;refreshButtons()}}
+}
+$('earlier').onclick=()=>expand(-1);$('later').onclick=()=>expand(1);
+box.onscroll=()=>{
+ updateLatest();
+ if(busy||lock||box.scrollHeight-box.clientHeight<=90)return;
+ if(box.scrollTop<55&&!$('earlier').classList.contains('problem'))expand(-1);
+ else if(box.scrollHeight-box.clientHeight-box.scrollTop<55&&!$('later').classList.contains('problem'))expand(1)
+};
+const narrow=()=>matchMedia('(max-width:730px)').matches;
+function backList(){
+ app.classList.remove('showChat');
+ if(narrow()){
+  stopMedia();
+  ($('finder').hidden?currentButton:hitButton)?.focus({preventScroll:true})
+ }
+}
+$('back').onclick=()=>app.classList.contains('context')?returnResults():backList();
+async function show(c,focus=null,button=null){
+ if(!c)return;
+ if(button&&!$('finder').hidden)browse();
+ $('quick').hidden=app.classList.contains('context');
+ const version=++revision,origin=document.activeElement;stopMedia();busy=true;lock=true;current=c;shown=[];
+ const name=entryName(c);$('title').textContent=name;$('title').title=name;$('count').textContent=messageCount(c.count);
+ $('identity').textContent=identities.get(c)||'';$('identity').hidden=!identities.has(c);
+ $('back').setAttribute('aria-label',$('finder').hidden?tr('返回聊天列表'):originLabel());
+ $('jump').disabled=$('here').disabled=$('details').disabled=$('one').disabled=false;
+ if(currentButton)currentButton.removeAttribute('aria-current');
+ currentButton=button||Array.from($('chats').children).find(x=>x.dataset.id===c.id);
+ if(currentButton)currentButton.setAttribute('aria-current','true');
+ anchor=focus?focus.c+'-'+focus.i:'';searchTerm=focus?focus.q:'';
+ selected=focus;
+ records.replaceChildren();refreshButtons();edgeLabel(-1);edgeLabel(1);state.hidden=true;
+ box.setAttribute('aria-busy','true');
+ const loading=setTimeout(()=>{if(version===revision)blank(state,tr('正在读取聊天记录…'))},250);
+ if(button||focus||app.classList.contains('showChat'))app.classList.add('showChat');
+ try{
+  let rows,failed=false;
+  if(focus){
+   const [before,after]=await Promise.all([walk(c,focus.c,focus.i,-1,36,version),walk(c,focus.c,focus.i+1,1,35,version)]);
+   if(version!==revision)return;
+   rows=before.rows.concat(after.rows);
+   edgeLabel(-1,before.failed);edgeLabel(1,after.failed)
+  }else{
+   ({rows,failed}=await walk(c,c.chunks-1,null,-1,64,version));
+   if(version!==revision)return;
+   edgeLabel(-1,failed)
+  }
+  if(version!==revision)return;
+  const target=focus&&rows.find(p=>p.c===focus.c&&p.i===focus.i);
+  if(focus&&!target||failed&&!rows.length)throw new Error(tr('消息文件缺失'));
+  if(!rows.length){blank(state,tr('该聊天没有消息'));return}
+  state.hidden=true;insert(rows,1);
+  if(target){
+   const r=(target.node.querySelector('mark')||target.node).getBoundingClientRect();
+   box.scrollTop+=r.top-box.getBoundingClientRect().top-Math.max(30,(box.clientHeight-r.height)/2)
+  }else box.scrollTop=box.scrollHeight;
+  if((button||focus)&&document.activeElement===origin&&(!narrow()||app.classList.contains('showChat')))box.focus({preventScroll:true})
+ }catch{
+  if(version!==revision)return;
+  blank(state,tr('这部分消息无法读取'),verifyHelp,'file');
+  const b=el('button','action',tr('重试'));b.onclick=()=>show(c,focus,button);state.append(b)
+ }finally{
+  clearTimeout(loading);
+  if(version===revision){
+   box.setAttribute('aria-busy','false');busy=false;refreshButtons();
+   requestAnimationFrame(()=>{if(version===revision)lock=false})
+  }
+ }
+}
+$('latest').onclick=()=>{if(hitButton)hitButton.removeAttribute('aria-current');show(current)};
+window.addEventListener('resize',()=>{
+ if(narrow()&&!app.classList.contains('showChat'))stopMedia();
+ else if(!current&&chats.length)show(chats[0]);
+ updateLatest()
+});
+window.addEventListener('pagehide',stopMedia);
+// 搜索按聊天逐个从新到旧扫描。每个命中只记录分块内的位置，翻页时才读取该页摘录。
+const pageSize=50,messageType=$('messageType');
+let hereOnly=false,run=null,timer=0,token=0,searchPage=0,typing=false;
+function cancelRun(){
+ clearTimeout(timer);timer=0;token++;$('cancel').hidden=$('retrySearch').hidden=$('progress').hidden=true;
+ if(run)run.done=true
+}
+function clearMatch(){
+ if(!anchor||selected?.jump)return;
+ anchor='';searchTerm='';selected=null;hitButton=null;
+ for(const n of records.querySelectorAll('mark'))n.replaceWith(...Array.from(n.childNodes));
+ for(const n of records.querySelectorAll('.focused'))n.classList.remove('focused');
+ updateLatest()
+}
+const mainKinds=['','image','video','file','link','audio','sticker','text'];
+const visualKind=k=>k==='image'||k==='sticker';
+const fullStamp=t=>{const d=titleTime(t);return d?ymd(d).replace(/-/g,'/')+' '+hm(d)+':'+pad(d.getSeconds()):tr('时间未知')};
+const scopeChat=()=>hereOnly?current:null;
+let dateFilter=null,senders=new Set(),peopleCache=null,memberRun=0,memberDraft=new Set();
+let dayMode=true,fullHit=null,selectedImage=null,scrollBefore=0,fromList=false;
+function topics(id,timeline){
+ const root=$(id);
+ for(const kind of mainKinds){
+  const b=el('button','',kindName[kind]);b.dataset.kind=kind;
+  b.setAttribute('aria-pressed',String(!kind));
+  if(!kind){b.title=timeline?tr('查看完整聊天'):tr('不限消息类型，保留其他搜索条件');b.setAttribute('aria-label',b.title)}
+  b.onclick=()=>{
+   if(timeline){
+    if(kind)find(true,'',kind);
+    else box.focus({preventScroll:true})
+   }else if(!kind&&hereOnly&&!query.value.trim()&&!dateFilter&&!senders.size){browse()}
+   else if(messageType.value!==kind){messageType.value=kind;schedule(true)}
+  };
+  root.append(b)
+ }
+}
+topics('quickChips',true);topics('chips',false);
+$('quickMore').onchange=()=>{
+ const kind=$('quickMore').value;$('quickMore').value='';
+ if(kind)find(true,'',kind)
+};
+function syncFilters(){
+ const chat=scopeChat(),kind=messageType.value,extra=!mainKinds.includes(kind);
+ $('typeLabel').textContent=extra?kindName[kind]:tr('更多类型');
+ $('typeLabel').parentElement?.classList.toggle('selected',extra);
+ for(const b of $('chips').children)b.setAttribute('aria-pressed',String(b.dataset.kind===kind));
+ $('searchTitle').textContent=chat?[entryName(chat),identities.get(chat)].filter(Boolean).join(' · '):tr('查找聊天记录');
+ $('searchTitle').title=$('searchTitle').textContent;
+ $('closeLabel').textContent=current&&!fromList?tr('返回聊天'):tr('返回列表');
+ $('closeSearch').setAttribute('aria-label',$('closeLabel').textContent);
+ $('one').disabled=!current;
+ $('all').setAttribute('aria-pressed',String(!chat));$('one').setAttribute('aria-pressed',String(!!chat));
+ const range=dateFilter?(dateFilter.start===dateFilter.end?dateFilter.start:dateFilter.start+tr(' 至 ')+dateFilter.end):tr('日期');
+ $('datesLabel').textContent=range;$('dates').title=dateFilter?range:tr('按一天或一段时间筛选');
+ $('dates').classList.toggle('selected',!!dateFilter);
+ $('people').hidden=!chat;
+ const sole=senders.size===1&&peopleCache?.list.find(p=>senders.has(p.key));
+ const names=sole?sole.label:senders.size?tr('{0} 位发言人',fmt(senders.size)):chat?.kind==='group'?tr('群成员'):tr('发言人');
+ $('peopleLabel').textContent=names;$('people').title=senders.size?names:tr('按发言人筛选，可多选');
+ $('people').classList.toggle('selected',senders.size>0);
+ $('resetFilters').disabled=!query.value&&!kind&&!senders.size&&!dateFilter;
+ $('clear').hidden=!query.value
+}
+function resetCriteria(){
+ query.value='';messageType.value='';senders=new Set();dateFilter=null;typing=false
+}
+$('resetFilters').onclick=()=>{resetCriteria();schedule(true);query.focus()};
+function parseLocalDay(s){
+ if(!/^\d{4}-\d{2}-\d{2}$/.test(s))return null;
+ const [y,m,d]=s.split('-').map(Number),date=new Date(y,m-1,d);
+ return ymd(date)===s?date:null
+}
+function dateValues(){
+ const start=$('startDate').value,end=dayMode?start:$('endDate').value;
+ const begin=parseLocalDay(start),after=parseLocalDay(end);
+ if(!begin||!after||begin>after)return null;
+ // Advance by one local calendar day, including DST transitions.
+ after.setDate(after.getDate()+1);
+ return {start,end,from:begin.getTime()/1000,until:after.getTime()/1000}
+}
+function updateDate(){
+ const valid=dateValues(),missing=!$('startDate').value||!dayMode&&!$('endDate').value;
+ $('applyDates').disabled=!valid;
+ $('dateHint').classList.toggle('problem',!valid);
+ $('dateHint').textContent=!valid?(missing?tr('请填完整日期。'):tr('开始日期不能晚于结束日期。')):
+  dayMode?tr('按当前设备的本地日期查找。'):tr('包含开始和结束当天，按当前设备的本地日期查找。')
+}
+function modeDate(single){
+ dayMode=single;$('singleDay').setAttribute('aria-pressed',String(single));$('dateRange').setAttribute('aria-pressed',String(!single));
+ $('endLine').hidden=single;$('startLabel').textContent=single?tr('选择日期'):tr('开始日期');updateDate()
+}
+function lastDate(){
+ if(scopeChat())return titleTime(current.latest);
+ let d=null;for(const chat of chats){const item=titleTime(chat.latest);if(item&&(!d||item>d))d=item}
+ return d
+}
+$('dates').onclick=()=>{
+ const last=lastDate(),day=ymd(last||new Date());
+ $('startDate').value=dateFilter?.start||day;$('endDate').value=dateFilter?.end||day;
+ $('lastWeek').hidden=!last;$('lastWeek').disabled=!last;
+ $('lastWeek').textContent=last?tr('选最后 7 天（截至 ')+ymd(last)+tr('）'):tr('选最后 7 天');
+ $('lastWeek').title=tr('从最后一条消息往前数 7 天，点「按日期筛选」后生效');
+ modeDate($('startDate').value===$('endDate').value);$('dateDialog').showModal()
+};
+$('singleDay').onclick=()=>modeDate(true);$('dateRange').onclick=()=>modeDate(false);
+$('startDate').oninput=$('endDate').oninput=updateDate;
+$('lastWeek').onclick=()=>{
+ const day=lastDate();if(!day)return;
+ $('endDate').value=ymd(day);day.setDate(day.getDate()-6);$('startDate').value=ymd(day);modeDate(false)
+};
+$('allDates').onclick=()=>{dateFilter=null;$('dateDialog').close();schedule(true)};
+$('applyDates').onclick=()=>{const next=dateValues();if(!next)return;dateFilter=next;$('dateDialog').close();schedule(true)};
+$('closeDates').onclick=()=>$('dateDialog').close();
+
+function speakerKey(chat,m){
+ if(m.k==='system')return 'system';
+ if(m.me)return 'me';
+ if(m.who==='方向未知'&&m.member===undefined)return 'unknown';
+ if(!['group','unknown'].includes(chat.kind))return 'peer';
+ if(m.member===0)return 'unidentified';
+ if(Number.isSafeInteger(m.member)&&m.member>0)return 'member-'+m.member;
+ // Older archives may contain nothing but the display name. Such a group is
+ // explicitly labelled as a name filter, never treated as a verified identity.
+ return 'name-'+txt(m.who)
+}
+function speakerName(chat,m){
+ if(m.k==='system')return tr('系统');
+ if(m.me)return tr('我');
+ if(m.member===0)return tr('未识别的发言人');
+ if(m.who==='方向未知'&&m.member===undefined)return tr('方向未知');
+ return txt(m.who)||(chat.kind==='group'?tr('群成员'):entryName(chat))
+}
+function countSelected(){
+ $('allPeople').disabled=!memberDraft.size;
+ $('applyPeople').textContent=memberDraft.size?tr('只看选中的 {0} 人',fmt(memberDraft.size)):tr('不限发言人')
+}
+function memberChoices(){
+ if(peopleCache?.chat!==scopeChat())return;
+ const root=$('memberList'),terms=wordsOf($('memberName').value).map(w=>literal(w));
+ const people=peopleCache.list.filter(p=>terms.every(re=>re.test(foldWidth(p.label))));
+ root.replaceChildren();root.scrollTop=0;
+ if(!people.length){root.append(el('p','',tr('没有匹配的发言人')));return}
+ let n=0;
+ function append(){
+  const end=Math.min(n+100,people.length);
+  for(;n<end;n++){
+   const p=people[n],label=el('label','person'),check=el('input');
+   check.type='checkbox';check.checked=memberDraft.has(p.key);
+   check.onchange=()=>{
+    if(check.checked)memberDraft.add(p.key);else memberDraft.delete(p.key);
+    countSelected()
+   };
+   const name=el('span','one',p.label);name.title=p.label;
+   label.append(check,avatar(p.name,false,p.key==='me',p.avatar),name,el('small','',messageCount(p.count)));
+   root.append(label)
+  }
+  if(n<people.length){
+   const more=el('button','readMore',tr('显示更多发言人'));
+   more.onclick=()=>{more.remove();append()};root.append(more)
+  }
+ }
+ append()
+}
+$('memberName').oninput=memberChoices;
+function labelPeople(list){
+ const counts=new Map(),seen=new Map();
+  for(const p of list)counts.set(p.name,(counts.get(p.name)||0)+1);
+  for(const p of list){
+   const seq=(seen.get(p.name)||0)+1;seen.set(p.name,seq);
+   p.label=counts.get(p.name)>1?p.name+tr(' · 同名 ')+seq:p.name
+  }
+  list.sort((a,b)=>b.count-a.count||a.label.localeCompare(b.label,language));
+}
+async function pickPeople(){
+ const chat=scopeChat();if(!chat)return;
+ const dialog=$('personDialog'),id=++memberRun;
+ memberDraft=new Set(senders);$('memberName').value='';$('memberList').replaceChildren();countSelected();
+ $('personTitle').textContent=chat.kind==='group'?tr('选择群成员'):tr('选择发言人');
+ $('applyPeople').disabled=true;$('memberInfo').textContent=tr('正在整理发言人…');dialog.showModal();
+ if(peopleCache?.chat!==chat||peopleCache.failed){
+  const people=new Map();let failed=0,legacy=false,last=performance.now();
+  for(let c=0;c<chat.chunks;c++){
+   if(id!==memberRun||!dialog.open||scopeChat()!==chat)return;
+   let rows;
+   try{rows=await chunk(chat,c)}catch{failed++;continue}
+   if(id!==memberRun||!dialog.open||scopeChat()!==chat)return;
+   for(const m of rows){
+    const key=speakerKey(chat,m);
+    if(key.startsWith('name-'))legacy=true;
+    if(!people.has(key))people.set(key,{key,name:speakerName(chat,m),count:0,avatar:portrait(m,chat)});
+    people.get(key).count++
+   }
+   if(performance.now()-last>18){await pause();last=performance.now()}
+  }
+  if(id!==memberRun||!dialog.open||scopeChat()!==chat)return;
+  const list=[...people.values()];
+  labelPeople(list);
+  peopleCache={chat,list,failed,legacy,byKey:new Map(list.map(p=>[p.key,p]))}
+
+ }
+ const warning=peopleCache.failed?tr('部分消息读取失败，名单可能不全。')+(language==='en'?' ':''):'';
+ $('memberInfo').textContent=warning+(peopleCache.legacy?tr('这份导出按显示名筛选，同名成员可能合并。'):tr('只列出发过消息的人，可多选。不勾选时显示所有人的消息。'));
+ $('applyPeople').disabled=false;memberChoices();$('memberName').focus()
+}
+$('people').onclick=pickPeople;
+$('allPeople').onclick=()=>{memberDraft.clear();countSelected();memberChoices()};
+$('applyPeople').onclick=()=>{senders=new Set(memberDraft);$('personDialog').close();schedule(true)};
+$('closePeople').onclick=$('cancelPeople').onclick=()=>$('personDialog').close();
+$('personDialog').onclose=()=>{if(!$('personDialog').open){memberRun++;memberDraft.clear()}};
+for(const id of ['dateDialog','personDialog','pageDialog','fullText']){
+ const dialog=$(id);dialog.onclick=e=>{
+  if(e.target!==dialog)return;
+  const r=dialog.getBoundingClientRect();
+  if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close()
+ }
+}
+function resetSearch(){
+ clearMatch();cancelRun();run=null;searchPage=0;$('pages').hidden=true;hitButton=null;selectedImage=null;
+ $('results').classList.remove('gridMode');syncFilters();
+ $('report').textContent=hereOnly&&current?tr('在当前聊天中查找'):tr('搜索所有已导出的聊天');
+ empty($('results'),tr('查找消息或文件名'),tr('输入关键词，或直接点上方的图片、语音、文件等分类。多个词用空格分开，会查找同时包含这些词的消息。'),'find')
+}
+function scope(inside){
+ const local=!!(inside&&current);
+ if(local===hereOnly&&run&&!run.cancelled&&!run.failed&&run.q===query.value.trim()&&run.kind===messageType.value&&
+    run.range===dateFilter&&run.authors.size===senders.size&&[...senders].every(key=>run.authors.has(key))){syncFilters();return}
+ if(hereOnly!==local)senders.clear();
+ hereOnly=local;schedule(true)
+}
+function openFinder(open){
+ $('finder').hidden=!open;
+ if(!open)$('quick').hidden=!current;
+ app.classList.toggle('searching',open);
+ app.classList.remove('context');
+ $('browseBtn').classList.toggle('on',!open);$('findBtn').classList.toggle('on',open);
+ $('browseBtn').setAttribute('aria-pressed',String(!open));$('findBtn').setAttribute('aria-pressed',String(open))
+}
+function find(inside=false,prefill,kind=''){
+ if(!chats.length)return;
+ if($('finder').hidden)fromList=narrow()&&!app.classList.contains('showChat');
+ stopMedia();openFinder(true);
+ if(prefill!==undefined){
+  resetCriteria();query.value=prefill.slice(0,200);messageType.value=kind
+ }
+ scope(inside);
+ if(kind)$('results').focus({preventScroll:true});
+ else{query.focus();query.select()}
+}
+function browse(focus=false){
+ clearMatch();cancelRun();run=null;hitButton=null;selectedImage=null;memberRun++;peopleCache=null;
+ stopMedia();$('results').replaceChildren();openFinder(false);
+ resetCriteria();hereOnly=false;
+ if(filter.value&&(!list.length||current&&!list.includes(current))){filter.value='';filterList()}
+ $('backLabel').textContent='';$('back').setAttribute('aria-label',tr('返回聊天列表'));
+ if(focus||!current||fromList){backList();if(focus){filter.focus();filter.select()}}
+ else{app.classList.add('showChat');box.focus({preventScroll:true})}
+ fromList=false
+}
+function originLabel(){
+ return run?.kind==='image'?tr('返回图片列表'):run?.kind==='sticker'?tr('返回表情包'):tr('返回搜索结果')
+}
+function returnResults(){
+ if($('finder').hidden)return;
+ stopMedia();openFinder(true);syncFilters();
+ $('results').scrollTop=scrollBefore;
+ (hitButton||$('results')).focus({preventScroll:true})
+}
+function reveal(hit){
+ if(!hit)return;
+ scrollBefore=$('results').scrollTop;
+ app.classList.remove('searching');app.classList.add('context');
+ $('backLabel').textContent=originLabel();$('back').setAttribute('aria-label',originLabel());
+ show(hit.chat,{chat:hit.chat,c:hit.c,i:hit.i,q:hit.q})
+}
+function report(job){
+ if(job!==run)return;
+ const pct=Math.floor(100*job.doneChunks/Math.max(1,job.total));
+ $('bar').style.width=pct+'%';
+ const status=!job.done?tr('搜索中 ')+pct+'% · ':job.cancelled?tr('已停止 · '):'';
+ const mismatch=job.done&&!job.cancelled&&!job.q&&!job.range&&!job.authors.size&&!hereOnly&&['missing','unreadable'].includes(job.kind)
+  &&Number.isSafeInteger(index[job.kind])&&index[job.kind]!==job.count;
+ const warning=job.failed?tr('{0} 个消息文件读取失败',fmt(job.failed)):mismatch?tr('与导出统计不符'):'';
+ const omitted=job.count&&job.excluded===job.count&&job.done&&!job.cancelled&&!job.failed;
+ $('report').textContent=status+tr('{0} 条结果',fmt(job.count))+(warning?' · '+warning:'')+
+  (omitted?tr(' · 导出时没有勾选{0}，请勾选后重新导出。',kindName[job.kind]):'');
+ $('progress').hidden=$('cancel').hidden=job.done;
+ if(viewer?.job===job)syncLight();
+ $('retrySearch').hidden=!job.done||!job.cancelled&&!job.failed;
+ const max=Math.max(1,Math.ceil(job.count/pageSize));$('page').textContent=(searchPage+1)+' / '+max;
+ $('pages').hidden=max===1;$('prev').disabled=!searchPage;$('next').disabled=searchPage+1>=max
+}
+function matchesRow(m,chat,job){
+ if(!matchesType(m,job.kind))return null;
+ if(job.range&&(!titleTime(m.t)||m.t<job.range.from||m.t>=job.range.until))return null;
+ if(job.authors.size&&!job.authors.has(speakerKey(chat,m)))return null;
+ if(!job.needles.length)return {body:null,at:0};
+ if(hasIssue(m))return null;
+ const body=searchBody(m),text=foldWidth(body);
+ let at=Infinity;
+ for(const re of job.needles){
+  const pos=text.search(re);if(pos<0)return null;at=Math.min(pos,at)
+ }
+ return {body,at}
+}
+function excerpt(job,chat,c,i,m,match,ordinal){
+ const {at}=match,body=match.body??searchBody(m);
+ let first=Math.max(0,at-32),end=Math.min(body.length,at+job.q.length+88);
+ if(first&&/[\udc00-\udfff]/.test(body[first]))first--;
+ if(end<body.length&&/[\udc00-\udfff]/.test(body[end]))end++;
+ // Retain only a bounded excerpt and the local media metadata for this page.
+ const content=body.length>512?Array.from(body.slice(first,end)).join(''):body.slice(first,end);
+ const sample=job.kind==='unreadable'&&!job.q?'['+(labels[m.k]||tr('消息'))+tr('] 正文读不出'):
+  (first?'…':'')+content+(body.length>end?'…':'');
+ const who=m.k==='system'?tr('系统'):m.me?tr('我'):showSpeaker(chat,m)?speakerName(chat,m).slice(0,60):'';
+ const hit={chat,c,i,ordinal,t:m.t,q:job.q,who,speaker:speakerKey(chat,m),me:!!m.me,avatar:portrait(m,chat),type:messageKind(m),
+   excerpt:sample||'['+(labels[m.k]||tr('消息'))+']',note:searchNote(m,job),
+   long:!hasIssue(m)&&(!!first||end<body.length||body.length>80||body.includes('\n'))};
+ if(hit.note)hit.noteData={k:m.k,issue:txt(m.issue).slice(0,120),thumb:!!m.thumb,raw:!!m.raw,playable:m.playable,missing:txt(m.missing).slice(0,220)};
+ hit.unreadable=job.kind==='unreadable'&&!job.q;
+ if(['image','sticker','video','audio','file'].includes(hit.type)){
+  const data={k:hit.type,text:sample,thumb:!!m.thumb,playable:m.playable!==false,
+    size:number(m.size),duration:number(m.duration),missing:txt(m.missing).slice(0,220),name:txt(m.name).slice(0,512)};
+  if(hit.type==='sticker'){
+   data.src=m.k==='sticker'?local(m.src,stickerExt):'';
+   if(!data.src&&!data.missing)data.missing='这次导出未包含表情原图'
+  }else{
+   const scoped=mediaForChat(m,chat);
+   for(const key of ['src','raw','poster'])data[key]=local(scoped[key]);
+   data.missing=txt(scoped.missing).slice(0,220)
+  }
+  hit.media=data
+ }
+ return hit
+}
+function noResults(job){
+ if(job.failed)return verifyHelp;
+ if(job.cancelled)return tr('点「重新搜索」可再次查找。');
+ if(!job.q&&!job.range&&!job.authors.size&&['missing','unreadable'].includes(job.kind)){
+  if(!hereOnly&&number(index[job.kind]))return tr('未能定位到导出时标记的消息。')+verifyHelp;
+  return tr('没有找到带此标记的消息。')
+ }
+ if(visualKind(job.kind)&&job.q)return tr('关键词只匹配消息文字，不识别图片里的字。试试只清除关键词。');
+ if(filters.length&&!filters.includes(job.kind)&&job.kind)return tr('这次只导出了{0}消息。',filters.map(k=>labels[k]).join(tr('、')));
+ return tr('试试更短的关键词，或放宽日期、发言人和消息类型。')
+}
+function resultTitle(hit){
+ const duplicate=hereOnly&&peopleCache?.chat===hit.chat&&peopleCache.byKey?.get(hit.speaker);
+ if(duplicate)return duplicate.label;
+ return hit.who||entryName(hit.chat)
+}
+function markHit(hit){
+ if(hitButton)hitButton.removeAttribute('aria-current');
+ hitButton=hit?.button||null;
+ if(hitButton)hitButton.setAttribute('aria-current','true');
+ for(const h of renderedHits(run))if(h?.node)h.node.classList.toggle('chosen',h===hit)
+}
+function showHit(hit){
+ markHit(hit);reveal(hit)
+}
+function hitRow(hit,job){
+ const c=hit.chat,name=entryName(c),b=el('button','hit'),body=el('span','summary');
+ const chosen=selected&&!selected.jump&&selected.chat===c&&selected.c===hit.c&&selected.i===hit.i;
+ const gallery=visualKind(job.kind),container=el('article',gallery?'galleryCard':'matchRow');
+ hit.button=b;hit.node=container;
+ if(chosen){b.setAttribute('aria-current','true');container.classList.add('chosen');hitButton=b}
+ b.onclick=()=>showHit(hit);
+ const sender=resultTitle(hit),when=fullStamp(hit.t);
+ if(gallery){
+  const media=hit.media,preview=el('button','tile'+(hit.type==='sticker'?' emote':''));
+  const path=imagePath(media);
+  hit.preview=preview;
+  preview.title=tr('查看大图');preview.setAttribute('aria-label',sender+tr('，')+when+tr('，查看大图'));
+  preview.onclick=()=>openTile(hit);
+  function unavailable(reason){
+   const n=el('span','absent');n.append(svg('picture'),el('span','',reason));preview.replaceChildren(n);
+   preview.title=reason;preview.setAttribute('aria-label',sender+tr('，')+when+tr('，')+reason)
+  }
+  if(path){
+   const img=el('img');img.loading='lazy';img.decoding='async';img.alt=hit.type==='sticker'?tr('表情包'):tr('聊天图片');
+   img.onerror=()=>unavailable(tr('图片无法显示，请检查导出文件夹'));
+   img.src=path;preview.append(img);
+   if(media.thumb)preview.append(el('span','tag',media.raw?tr('缩略图预览'):tr('仅缩略图')))
+  }else unavailable(missingText(media,media.k==='sticker'?tr('未包含表情原图'):tr('图片未导出')));
+  body.append(line(hereOnly?sender:name,when));
+  if(!hereOnly){identity(c,body);if(hit.who)body.append(el('span','preview one',hit.who))}
+  if(hit.note)body.append(el('span','srOnly',hit.note));
+  b.append(body,el('span','contextHint',tr('查看原消息')));
+  b.title=tr('查看前后消息');container.append(preview,b)
+ }else{
+  const s=el('span','snippet');
+  if(!hereOnly&&hit.who)s.append(hit.who+tr('：'));highlight(s,hit.unreadable?hit.excerpt:caption(hit.excerpt,hit.type),job.q);
+  body.append(line(hereOnly?sender:name,when));if(!hereOnly)identity(c,body);body.append(s);
+  if(hit.note&&(!hit.media?.missing||hit.media.playable===false))body.append(el('span','preview one',hit.note));
+  b.append(avatar(hit.who||name,false,hit.me,hit.avatar),body);
+  const column=el('div','hitColumn'),actions=el('div','actions'),context=el('button','action',tr('查看前后消息'));
+  column.append(b);context.onclick=()=>showHit(hit);actions.append(context);
+  if(hit.long){
+   const read=el('button','action',tr('查看全文'));read.onclick=()=>readFull(hit);actions.append(read)
+  }
+  if(hit.media){
+   const holder=el('div','resultMedia');
+   if(hit.type==='sticker')holder.append(sticker(hit.media,job.q));
+   else renderMedia(hit.media,holder,job.q);
+   column.append(holder)
+  }
+  container.append(column,actions)
+ }
+ return container
+}
+function hits(job,reset=false){
+ if(job!==run)return;
+ const results=$('results');
+ results.classList.toggle('gridMode',visualKind(job.kind));
+ if(reset){stopMedia();results.replaceChildren();results.scrollTop=0;hitButton=null;job.visible=0}
+ if(!job.hits.length){
+  if(job.count&&reset)empty(results,tr('正在读取本页消息…'),'','find');
+  else if(job.done&&!job.count){
+   empty(results,job.cancelled?tr('已停止搜索'):job.failed?tr('部分消息未能搜索'):tr('没有找到相关消息'),noResults(job),'find');
+   if(!job.failed&&!job.cancelled){
+    const clear=el('button','action',tr('清除筛选'));
+    clear.onclick=()=>$('resetFilters').click();results.firstElementChild.append(clear);
+    if(job.q&&(job.kind||job.range||job.authors.size)){
+     const word=el('button','action',tr('只清除关键词'));word.onclick=()=>$('clear').click();results.firstElementChild.append(word)
+    }
+   }
+  }
+  return
+ }
+ if(!job.visible&&job.hits[0]!==undefined)results.replaceChildren();
+ while(job.visible<job.hits.length){
+  const hit=job.hits[job.visible];
+  if(hit===undefined)break;
+  job.visible++;
+  if(!hit){
+   const retry=el('button','readMore problem',tr('消息读取失败，点此重试'));retry.onclick=()=>goPage(0);results.append(retry);continue
+  }
+  results.append(hitRow(hit,job))
+ }
+}
+function renderedHits(job){
+ if(!job)return [];
+ return job.sections?job.sections.flatMap(s=>s.rows):job.hits
+}
+async function readResultPage(job,number,page,active,update){
+ const start=number*pageSize,end=Math.min(job.count,start+pageSize);
+ for(let b=job.starts[number];b<job.blocks.length;b++){
+  const {chat,c,offset,indices}=job.blocks[b];
+  if(offset>=end)break;
+  let rows;
+  try{rows=await chunk(chat,c)}catch{rows=null}
+  if(!active())return;
+  for(let n=Math.max(start,offset);n<Math.min(end,offset+indices.length);n++){
+   const i=indices[n-offset],m=rows?.[i],match=m&&matchesRow(m,chat,job);
+   page[n-start]=match?excerpt(job,chat,c,i,m,match,n):null
+  }
+  if(update)hits(job)
+ }
+}
+async function goPage(dir){
+ const job=run,number=searchPage+dir;
+ if(!job||number<0||number*pageSize>=job.count)return;
+ const page=job.hits=[];
+ job.sections=null;job.loading=true;selectedImage=null;
+ searchPage=number;hits(job,true);report(job);
+ const valid=()=>job===run&&page===job.hits;
+ try{await readResultPage(job,number,page,valid,true)}
+ finally{if(valid())job.loading=false}
+}
+// Keep at most the visible page and two adjacent ones. Scrolling must not
+// rebuild the current page or disturb a playing message that is still visible.
+async function extendResults(job,dir){
+ if(!job||job!==run||!job.done||job.failed||job.cancelled||job.loading||viewer||fullHit)return;
+ if(!job.sections)job.sections=[{number:searchPage,rows:job.hits}];
+ const sections=job.sections,first=sections[0],last=sections[sections.length-1];
+ const number=dir<0?first.number-1:last.number+1;
+ if(number<0||number*pageSize>=job.count||sections.length===3&&(dir<0?last:first).number===searchPage)return;
+ const valid=()=>run===job&&sections===job.sections;
+ const page=[];
+ job.loading=true;
+ try{
+  await readResultPage(job,number,page,valid,false);
+  if(!valid()||!app.classList.contains('searching')||viewer||fullHit||page.some(h=>!h))return;
+  const results=$('results'),ref=dir<0?first.rows[0]?.node:last.rows[last.rows.length-1]?.node;
+  if(!ref)return;
+  const top=ref.getBoundingClientRect().top;
+  const nodes=page.map(hit=>hitRow(hit,job));
+  if(dir<0){sections.unshift({number,rows:page});results.prepend(...nodes)}
+  else{sections.push({number,rows:page});results.append(...nodes)}
+  if(sections.length>3){
+   const removed=dir<0?sections.pop():sections.shift();
+   for(const hit of removed.rows){
+    if(!hit)continue;
+    if(hit.node.contains(activeMedia))stopMedia();
+    if(hit===selectedImage)selectedImage=null;
+    if(hit.button===hitButton)hitButton=null;
+    hit.node.remove()
+   }
+  }
+  results.scrollTop+=ref.getBoundingClientRect().top-top
+ }finally{if(valid())job.loading=false}
+}
+let resultScroll=false;
+$('results').onscroll=()=>{
+ if(resultScroll)return;
+ resultScroll=true;
+ requestAnimationFrame(()=>{
+  resultScroll=false;
+  const job=run,results=$('results');
+  if(!job?.done||job.loading||viewer||fullHit||!app.classList.contains('searching')||
+      results.clientHeight===0||results.scrollHeight<=results.clientHeight+2)return;
+  const top=results.scrollTop,left=results.scrollHeight-results.clientHeight-top;
+  if(job.sections?.length>1){
+   const center=results.getBoundingClientRect().top+results.clientHeight/2;
+   let visible=job.sections[0];
+   for(const section of job.sections){
+    if(section.rows[0]?.node.getBoundingClientRect().top<=center||left<1)visible=section
+   }
+   if(visible.number!==searchPage){
+    searchPage=visible.number;job.hits=visible.rows;job.visible=job.hits.length;report(job)
+   }
+  }
+  if(left<180)extendResults(job,1);else if(top<180)extendResults(job,-1)
+ })
+};
+$('prev').onclick=()=>goPage(-1);$('next').onclick=()=>goPage(1);
+$('page').onclick=()=>{
+ if(!run)return;
+ const max=Math.ceil(run.count/pageSize);
+ $('pageNumber').max=max;$('pageNumber').value=String(searchPage+1);
+ $('pageCount').textContent=tr('共 {0} 页',fmt(max));$('pageDialog').showModal();$('pageNumber').select()
+};
+$('closePage').onclick=()=>$('pageDialog').close();
+$('goPage').onclick=()=>{
+ const n=Number($('pageNumber').value);
+ if(!Number.isSafeInteger(n)||n<1||!run||n>Math.ceil(run.count/pageSize)){
+  $('pageCount').textContent=tr('请输入 1–')+fmt(Math.ceil((run?.count||0)/pageSize));return
+ }
+ $('pageDialog').close();goPage(n-1-searchPage)
+};
+$('pageNumber').onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();$('goPage').click()}};
+function schedule(now=false){
+ clearMatch();cancelRun();syncFilters();stopMedia();selectedImage=null;hitButton=null;
+ if(!query.value.trim()&&!messageType.value&&!dateFilter&&!senders.size){resetSearch();return}
+ $('results').replaceChildren();$('results').scrollTop=0;$('pages').hidden=true;$('report').textContent=tr('准备搜索…');run=null;
+ if(!typing){if(now)scan();else timer=setTimeout(scan,240)}
+}
+function pause(){return new Promise(resolve=>setTimeout(resolve,0))}
+async function scan(){
+ clearTimeout(timer);timer=0;
+ const q=query.value.trim(),kind=messageType.value;if(!q&&!kind&&!dateFilter&&!senders.size)return;
+ const check=++token,terms=wordsOf(q),targets=hereOnly&&current?[current]:chats;
+ if(terms.length>24){$('report').textContent=tr('请把搜索内容缩短到 24 个词以内。');return}
+ const job=run={q,needles:terms.map(w=>literal(w)),kind,authors:new Set(senders),range:dateFilter,excluded:0,
+  hits:[],count:0,starts:[],blocks:[],total:targets.reduce((n,c)=>n+c.chunks,0),doneChunks:0,failed:0,done:false,visible:0};
+ searchPage=0;report(job);let last=performance.now();
+ for(const chat of targets){
+  for(let c=chat.chunks-1;c>=0;c--){
+   if(check!==token)return;
+   let rows;
+   try{rows=await chunk(chat,c)}catch{if(check!==token)return;job.failed++;job.doneChunks++;report(job);continue}
+   if(check!==token)return;
+   const block={chat,c,offset:job.count,indices:[]};
+   for(let i=rows.length-1;i>=0;i--){
+    const m=rows[i],match=matchesRow(m,chat,job);
+    if(match){
+     if(kind&&kind===m.k&&m.missing==='未勾选此类文件')job.excluded++;
+     if(!block.indices.length)job.blocks.push(block);
+     block.indices.push(i);
+     const n=job.count++;
+     if(n%pageSize===0)job.starts.push(job.blocks.length-1);
+     if(Math.floor(n/pageSize)===searchPage)job.hits[n%pageSize]=excerpt(job,chat,c,i,m,match,n)
+    }
+    if(i%50===0&&performance.now()-last>=18){
+     hits(job);report(job);await pause();if(check!==token)return;last=performance.now()
+    }
+   }
+   if(block.indices.length)block.indices=Uint16Array.from(block.indices);
+   job.doneChunks++;
+   if(job.doneChunks===1||performance.now()-last>=18){hits(job);report(job);await pause();if(check!==token)return;last=performance.now()}
+  }
+ }
+ if(check!==token)return;
+ job.done=true;hits(job);report(job)
+}
+$('cancel').onclick=()=>{if(!run)return;cancelRun();run.cancelled=true;hits(run);report(run)};
+$('retrySearch').onclick=()=>schedule(true);
+$('clear').onclick=()=>{query.value='';schedule(true);query.focus()};
+$('all').onclick=()=>scope(false);$('one').onclick=()=>scope(true);
+messageType.onchange=()=>schedule(true);
+query.oncompositionstart=()=>{typing=true;cancelRun()};query.oncompositionend=()=>{typing=false;schedule()};
+query.oninput=()=>schedule();query.onkeydown=e=>{
+ if(e.isComposing||e.keyCode===229)return;
+ const first=$('results').querySelector('.hit');
+ if(e.key==='ArrowDown'&&first){e.preventDefault();first.focus()}
+ if(e.key==='Enter'){
+  e.preventDefault();
+  if(!run||run.cancelled||run.failed)schedule(true);
+  $('results').focus({preventScroll:true})
+ }
+};
+$('closeSearch').onclick=()=>browse();
+$('browseBtn').onclick=()=>browse(true);
+$('findBtn').onclick=$('mobileSearch').onclick=$('searchMessages').onclick=()=>find(false,$('finder').hidden?filter.value.trim():undefined);
+$('here').onclick=()=>find(true);
+filter.onkeydown=e=>{
+ if(e.isComposing||e.keyCode===229)return;
+ if(e.key==='ArrowDown'&&list.length){e.preventDefault();$('chats').firstElementChild.focus()}
+ else if(e.key==='Enter'){
+  if(list.length===1)$('chats').firstElementChild.click();
+  else if(list.length)$('chats').firstElementChild.focus();
+  else if(filter.value.trim())find(false,filter.value.trim())
+ }
+};
+for(const [id,input] of [['chats',filter],['results',query]]){
+ $(id).onkeydown=e=>{
+  if(e.key!=='ArrowUp'&&e.key!=='ArrowDown'||e.isComposing||['AUDIO','VIDEO'].includes(e.target?.tagName))return;
+  e.preventDefault();
+  if(id==='results'){
+   const rows=renderedHits(run),n=rows.findIndex(h=>h?.node.contains(e.target));
+   if(e.key==='ArrowUp'&&n<=0)input.focus();
+   else rows[n+(e.key==='ArrowUp'?-1:1)]?.button.focus();
+   return
+  }
+  if(e.key==='ArrowUp')(e.target.previousElementSibling||input).focus();
+  else{
+   if(id==='chats'&&!e.target.nextElementSibling)moreChats();
+   e.target.nextElementSibling?.focus()
+  }
+ }
+}
+function describe(title,fields,note){
+ $('infoTitle').textContent=title;$('fields').replaceChildren();
+ for(const [k,v,kind] of fields){
+  if(!v)continue;
+  const row=el('div'),value=el('dd','',v);
+  if(kind){
+   const button=el('button','viewMessages',tr('查看 ')+v);
+   button.id=kind==='missing'?'showMissing':'showUnreadable';
+   button.dataset.kind=kind;
+   button.setAttribute('aria-label',tr('查看')+v+(kind==='missing'?tr('缺少媒体或附件的消息'):tr('正文读不出的消息')));
+   button.onclick=()=>{$('info').close();find(false,'',kind)};
+   value.replaceChildren(button)
+  }
+  row.append(el('dt','',k),value);$('fields').append(row)
+ }
+ $('note').textContent=note;if(!$('info').open)$('info').showModal()
+}
+let infoChat=null,infoProblem=null;
+function info(c){
+ infoChat=c;infoProblem=null;
+ if(c){
+  describe(entryName(c),[[tr('类型'),kinds[c.kind]||tr('聊天')],[tr('聊天对象'),txt(c.user)],[tr('其他名称'),aliases(c)],[tr('所属账号'),accountLabel(c)],...(batch?[[tr('所在文件夹'),c.folder]]:[]),[tr('消息数'),fmt(c.count)],[tr('最新消息'),stamp(c.latest,true)||tr('时间未知')]],
+   (c.kind==='unknown'?tr('这份备份中没有足够的信息来识别聊天对象，请结合内容确认。\n'):'')+tr('这里只显示导出的消息。时间按当前设备的时区显示。'));
+  return
+ }
+ if(!chats.length){describe(tr('没有可读取的聊天'),[],ok?verifyHelp:indexHelp);return}
+ const fields=[[tr('聊天数'),fmt(chats.length)],[tr('消息数'),fmt(chats.reduce((n,c)=>n+number(c.count),0))],[tr('导出时间'),txt(index.created)],...notes];
+ const tips=[];
+ if(sourceGaps.length)tips.push(tr('部分来源未读入，请保留原备份并核对。'));
+ if(number(index.unreadable))tips.push(tr('点消息下的「查看原因」了解正文为何无法读取。'));
+ if(number(index.missing))tips.push(tr('缺失统计包括只剩封面的视频，不含表情包、未勾选的类型或已保存原件的消息。'));
+ if(ok&&index.chats.length!==chats.length)tips.push(verifyHelp);
+ tips.push(tr('点「搜消息」跨聊天查找。打开聊天后，可直接点「图片」看相册，或点「搜当前聊天」组合关键词、日期、发言人和类型。多个词用空格分开。'));
+ tips.push(tr('点「查看前后消息」回到原聊天。看大图时用左右键切换，空格或 Esc 收起。只显示导出时保留的消息和媒体。'));
+ if(!narrow())tips.push(command+tr('K 查找聊天，')+command+tr('F 搜全部消息，')+currentSearch+tr(' 搜当前聊天。'));
+ if(batch)tips.push(tr('只想带走一个聊天？在聊天详情中查看文件夹名，复制对应的整个子文件夹即可。请保留原文件夹名称，方便总网页找到它。'));
+ tips.push(tr('聊天和附件均为明文。只打开可信附件。换设备时请复制整个导出文件夹。'));
+ describe(tr('关于这次导出'),fields,tips.join('\n'))
+}
+$('about').onclick=$('mobileInfo').onclick=$('coverage').onclick=()=>info(null);$('details').onclick=()=>info(current);
+$('closeInfo').onclick=()=>$('info').close();
+$('info').onclose=()=>{infoProblem=null;infoChat=null};
+$('info').onclick=e=>{if(e.target===$('info')){const r=$('info').getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)$('info').close()}};
+document.addEventListener('keydown',e=>{
+ if(e.isComposing||e.keyCode===229)return;
+ const k=e.key.toLowerCase(),command=e.metaKey||e.ctrlKey;
+ if($('light').open||$('fullText').open){
+  const light=$('light').open;
+  if(!command&&!e.altKey&&(k==='escape'||k===' ')){
+   e.preventDefault();if(!e.repeat){if(light)closeImage();else $('fullText').close()}
+  }else if(light&&!command&&!e.altKey&&(k==='arrowleft'||k==='arrowright')){
+   e.preventDefault();stepImage(k==='arrowleft'?-1:1)
+  }
+  return
+ }
+ if(calendar.open||$('info').open||$('personDialog').open||$('dateDialog').open||$('pageDialog').open)return;
+ if(command&&!e.altKey&&(k==='k'||k==='f')){
+  e.preventDefault();if(k==='k')browse(true);else find(e.shiftKey);
+  return
+ }
+ if(k==='escape'){
+  e.preventDefault();if(e.repeat)return;
+  if(app.classList.contains('context'))returnResults();
+  else if(app.classList.contains('searching')){
+   if(e.target===query&&query.value)$('clear').click();
+   else browse()
+  }else if(narrow()&&app.classList.contains('showChat'))backList();
+  else if(filter.value)$('erase').click();
+  return
+ }
+ if(command||e.altKey||e.shiftKey||!app.classList.contains('searching')||!run||
+  e.target?.isContentEditable||['INPUT','SELECT','TEXTAREA','VIDEO','AUDIO'].includes(e.target?.tagName))return;
+ if(k==='arrowleft'||k==='arrowright'){
+  e.preventDefault();if(!e.repeat)goPage(k==='arrowleft'?-1:1);return
+ }
+ if(k===' '&&visualKind(run.kind)&&($('results').contains(e.target)||e.target===document.body)){
+  e.preventDefault();if(e.repeat)return;
+  const visible=hit=>{
+   if(!hit?.preview)return false;
+   const r=hit.preview.getBoundingClientRect(),box=$('results').getBoundingClientRect();
+   return r.top+r.height/2>=box.top&&r.top+r.height/2<box.bottom
+  };
+  const shownHits=renderedHits(run);
+  const tile=shownHits.find(h=>h?.preview===e.target)||(
+   shownHits.includes(selectedImage)&&visible(selectedImage)?selectedImage:shownHits.find(visible));
+  if(tile)openTile(tile)
+ }
+});
+function localizeCoverage(){
+if(notes.length){
+ $('coverage').classList.toggle('infoOnly',ok&&!sourceGaps.length&&!number(index.unreadable)&&index.chats.length===chats.length);
+ const [label,value]=notes[0];
+ const summary=label===tr('导出范围')?value:label===tr('来源可能不完整')||label===tr('聊天信息异常')?label:
+  language==='en'?label+' · '+value:value+label;
+ $('coverageText').textContent=summary+(notes.length>1?tr('等 ')+notes.length+tr(' 项提示'):'');
+ $('coverage').hidden=false
+}
+}
+localizeCoverage();
+function setLanguage(value){
+ if(!languageOptions.includes(value))return;
+ const before=language;
+ preference=value;
+ language=preference==='system'?automaticLanguage():preference;
+ try{
+  if(preference==='system')window.localStorage?.removeItem(languagePreference);
+  else window.localStorage?.setItem(languagePreference,preference)
+ }catch{}
+ localizeShell();
+ localizeShortcuts();
+ if(language===before)return;
+
+ // Keep the same selection, filter state and loaded result pages. Rerender
+ // only the bounded set of visible rows and preserve a visible scroll anchor.
+ const chatTop=$('chats').scrollTop,visibleChats=listAt,resultTop=$('results').scrollTop;
+ const top=box.getBoundingClientRect().top;
+ const pivot=shown.find(p=>p.node.getBoundingClientRect().bottom>top);
+ const previousY=pivot?.node.getBoundingClientRect().top;
+ stopMedia();localizeIndex();localizeCoverage();
+ filterList();
+ while(listAt<visibleChats&&listAt<list.length)moreChats();
+ $('chats').scrollTop=chatTop;
+ for(const id of ['chips','quickChips']){
+  $(id).replaceChildren();topics(id,id==='quickChips')
+ }
+ if(current){
+  $('title').textContent=$('title').title=entryName(current);
+  $('count').textContent=messageCount(current.count);
+  $('identity').textContent=identities.get(current)||'';
+  $('backLabel').textContent=app.classList.contains('context')?originLabel():'';
+  $('back').setAttribute('aria-label',$('finder').hidden?tr('返回聊天列表'):originLabel());
+  edgeLabel(-1,$('earlier').classList.contains('problem'));
+  edgeLabel(1,$('later').classList.contains('problem'));
+  if(shown.length){
+   const points=shown;shown=[];records.replaceChildren();insert(points,1);
+   if(pivot)box.scrollTop+=pivot.node.getBoundingClientRect().top-previousY
+  }else if(!busy)show(current,selected)
+ }else if(!chats.length){
+  blank(state,ok?tr('暂无可显示的聊天'):tr('未找到聊天数据'),ok?verifyHelp:indexHelp,'file')
+ }
+ if(peopleCache){
+  for(const p of peopleCache.list){
+   const key={me:'我',system:'系统',unknown:'方向未知',unidentified:'未识别的发言人'}[p.key];
+   if(key)p.name=tr(key)
+  }
+  labelPeople(peopleCache.list)
+ }
+ if(!$('finder').hidden){
+  syncFilters();
+  if(run){
+   for(const hit of renderedHits(run)){
+    if(!hit?.node)continue;
+    if(hit.speaker==='me')hit.who=tr('我');
+    if(hit.speaker==='system')hit.who=tr('系统');
+    if(hit.speaker==='unidentified')hit.who=tr('未识别的发言人');
+    if(hit.speaker==='unknown')hit.who=tr('方向未知');
+    if(hit.noteData)hit.note=searchNote(hit.noteData,run);
+    if(hit.unreadable)hit.excerpt='['+(labels[hit.type]||tr('消息'))+tr('] 正文读不出');
+    const old=hit.node;
+    old.replaceWith(hitRow(hit,run))
+   }
+   if(!run.count&&run.done)hits(run,true);
+   report(run);$('results').scrollTop=resultTop
+  }else if(!query.value.trim()&&!messageType.value&&!dateFilter&&!senders.size)resetSearch();
+  else $('report').textContent=wordsOf(query.value.trim()).length>24?tr('请把搜索内容缩短到 24 个词以内。'):tr('准备搜索…')
+ }
+ if($('info').open){if(infoProblem)infoProblem();else info(infoChat)}
+}
+window.addEventListener('languagechange',()=>{if(preference==='system')setLanguage('system')});
+
+$('jump').disabled=$('here').disabled=$('details').disabled=$('one').disabled=true;
+filterList();
+if(chats.length){if(!narrow())show(chats[0])}
+else{
+ $('findBtn').disabled=$('mobileSearch').disabled=filter.disabled=true;
+ blank(state,ok?tr('暂无可显示的聊天'):tr('未找到聊天数据'),ok?verifyHelp:indexHelp,'file')
+}
+})();
+</script>
+</body>
+</html>
